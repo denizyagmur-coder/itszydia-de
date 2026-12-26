@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ItsZydia – Streams, Videos und ZydiaSMP</title>
+<meta name="description" content="ItsZydia streamt Games, Reactions und IRL auf Twitch. Streamplan, Kanäle und der eigene Minecraft-Server ZydiaSMP.">
+<meta property="og:title" content="ItsZydia – Streams, Videos und ZydiaSMP">
+<meta property="og:description" content="ItsZydia streamt Games, Reactions und IRL auf Twitch. Streamplan, Kanäle und der eigene Minecraft-Server ZydiaSMP.">
+<meta property="og:image" content="https://itszydia.de/zauberer.jpg">
+<meta property="og:url" content="https://itszydia.de/">
+<meta name="theme-color" content="#150A24">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Instrument Sans';src:url(instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Jacquarda Bastarda 9';src:url(jacquarda-bastarda-9.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Big Shoulders Display';src:url(big-shoulders.woff) format('woff');font-weight:700 900;font-display:swap}
+
+:root{--nacht:#17142B;--kopf:#252046;--linie:#363158;--nebel:#B1ABD1;--papier:#F3F0FB;--auge:#FFC93C;--tief:#0F0D1F}
+body{margin:0;background:var(--nacht)}
+.m{background:var(--nacht);color:var(--papier);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.m :focus-visible{outline:3px solid var(--auge);outline-offset:3px;border-radius:6px}
+.zeile{box-sizing:border-box;width:100%;max-width:1180px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.schulter{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;line-height:.92;letter-spacing:.005em}
+
+.held{background:radial-gradient(ellipse 70% 80% at 72% 45%,#221D40 0%,var(--nacht) 70%);min-height:min(100vh,900px);display:flex;flex-direction:column}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px;flex-wrap:wrap}
+.marke{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:900;font-size:30px;text-decoration:none;letter-spacing:.03em}
+.navlinks{display:flex;gap:28px;flex-wrap:wrap;font-weight:500}
+.navlinks a{text-decoration:none;color:var(--nebel)}
+.navlinks a:hover{color:var(--auge)}
+.feld{flex:1;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:40px;padding-bottom:64px}
+.text h1{margin:0 0 22px;font-size:clamp(68px,9vw,128px)}
+.text p{margin:0 0 30px;max-width:27em;color:var(--nebel);font-size:19px}
+.status{display:inline-flex;align-items:center;gap:12px;margin-bottom:26px;padding:10px 18px 10px 14px;border-radius:999px;background:var(--kopf);border:1px solid var(--linie);font-weight:600}
+.punkt{width:10px;height:10px;border-radius:50%;background:var(--nebel)}
+.status.live .punkt{background:#FF4D6D;box-shadow:0 0 0 4px rgba(255,77,109,.25)}
+.status small{font-weight:400;color:var(--nebel);font-size:15px}
+.knoepfe{display:flex;gap:12px;flex-wrap:wrap}
+.k1,.k2{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none}
+.k1{background:var(--auge);color:var(--nacht)}
+.k1:hover{background:#FFD66A}
+.k2{border:1.5px solid var(--linie);color:var(--papier)}
+.k2:hover{border-color:var(--papier)}
+.augen{width:100%;height:auto;display:block;filter:drop-shadow(0 0 38px rgba(255,201,60,.35))}
+.lider{transform-box:fill-box;transform-origin:center;animation:blinzeln 6.5s infinite}
+.pupille{transform:translate(var(--ex,0px),var(--ey,0px));transition:transform .15s ease-out}
+@keyframes blinzeln{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.06)}}
+
+.block{padding-top:104px}
+.h2{font-size:clamp(46px,5.5vw,72px);margin:0 0 14px}
+.lead{margin:0 0 34px;color:var(--nebel);max-width:34em}
+
+.woche{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--linie);border-radius:18px;overflow:hidden}
+.tag{padding:22px 16px 20px;border-right:1px solid var(--linie);display:flex;flex-direction:column;gap:6px;min-height:120px}
+.tag:last-child{border-right:0}
+.tag b{font-family:'Big Shoulders Display',Impact,sans-serif;font-size:34px;font-weight:800;line-height:1}
+.tag>span{color:var(--nebel);font-size:15px}
+.tag.an{background:var(--auge);color:var(--nacht)}
+.tag.an>span{color:#5A4300;font-weight:600}
+.tag.heute{box-shadow:inset 0 0 0 3px var(--papier)}
+.tag.an.heute{box-shadow:inset 0 0 0 3px var(--nacht)}
+.tag em{font-style:normal;font-size:13px;font-weight:700;margin-top:auto}
+
+.portal{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:32px;border-radius:26px;overflow:hidden;min-height:440px;padding:44px;text-decoration:none;background:url(zauberer.jpg) 30% 35%/cover no-repeat;isolation:isolate}
+.portal::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,10,36,0) 18%,rgba(21,10,36,.93) 52%,#150A24 100%)}
+.portal:hover .k1{background:#FFD66A}
+.portal .rechts{grid-column:2;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.portal img{width:min(340px,100%);height:auto}
+.portal p{margin:0;color:#E9E0F7;max-width:26em}
+.portal .ip{font-weight:700;font-size:28px;color:var(--auge)}
+
+.liste{margin:0;padding:0;list-style:none;border-top:1px solid var(--linie)}
+.liste a{display:grid;grid-template-columns:minmax(180px,1fr) 2fr auto;align-items:baseline;gap:24px;padding:24px 4px;border-bottom:1px solid var(--linie);text-decoration:none}
+.liste a strong{font-family:'Big Shoulders Display',Impact,sans-serif;font-weight:800;font-size:clamp(36px,4vw,52px);line-height:1}
+.liste a span{color:var(--nebel)}
+.liste a small{font-size:15px;font-weight:600;color:var(--nebel)}
+.liste a:hover strong,.liste a:hover small{color:var(--auge)}
+
+.partner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:34px 38px;border-radius:20px;background:var(--kopf)}
+.partner strong{font-size:22px;display:block}
+.partner span{color:var(--nebel)}
+
+.fuss{margin-top:110px;border-top:1px solid var(--linie)}
+.fuss .zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:36px;font-size:14px;color:var(--nebel)}
+.fuss nav{display:flex;gap:22px}
+
+@media (max-width:860px){
+.feld{grid-template-columns:1fr}
+.augen-wrap{order:-1;max-width:440px}
+.woche{grid-template-columns:repeat(4,1fr)}
+.tag{border-bottom:1px solid var(--linie)}
+.portal{grid-template-columns:1fr;padding:28px;min-height:520px}
+.portal::before{background:linear-gradient(180deg,rgba(21,10,36,0) 15%,rgba(21,10,36,.9) 55%,#150A24 100%)}
+.portal .rechts{grid-column:1}
+.liste a{grid-template-columns:1fr auto}
+.liste a span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.lider{animation:none}.pupille{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="m">
+
+<header class="held" id="held">
+<nav class="nav zeile" aria-label="Hauptmenü">
+<a class="marke" href="/">ITSZYDIA</a>
+<div class="navlinks">
+<a href="#streamplan">Streamplan</a>
+<a href="/zydiasmp">ZydiaSMP</a>
+<a href="#kanaele">Kanäle</a>
+</div>
+</nav>
+<div class="feld zeile">
+<div class="text">
+<div class="status" id="status"><span class="punkt"></span><span id="st">Live Mo, Mi, Fr und So ab 17:30 Uhr</span><small id="sz"></small></div>
+<h1 class="schulter">Hey, ich bin ItsZydia.</h1>
+<p>Ich streame Games, Reactions und IRL auf Twitch und baue nebenbei meinen eigenen Minecraft-Server. Gemütlich, chaotisch und für die ganze Familie.</p>
+<div class="knoepfe">
+<a class="k1" href="https://www.twitch.tv/itszydia">Auf Twitch zuschauen</a>
+<a class="k2" href="https://www.youtube.com/@itszydia?sub_confirmation=1">YouTube abonnieren</a>
+</div>
+</div>
+<div class="augen-wrap">
+<svg class="augen" viewBox="0 0 560 260" role="img" aria-label="Zwei leuchtende Augen im Dunkeln">
+<defs>
+<radialGradient id="iris" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFF1B0"></stop><stop offset=".45" stop-color="#FFC93C"></stop><stop offset="1" stop-color="#C7820C"></stop></radialGradient>
+<clipPath id="links"><path d="M40 130 Q150 22 260 130 Q150 214 40 130Z"></path></clipPath>
+<clipPath id="rechts"><path d="M300 130 Q410 22 520 130 Q410 214 300 130Z"></path></clipPath>
+</defs>
+<g class="lider">
+<path d="M40 130 Q150 22 260 130 Q150 214 40 130Z" fill="url(#iris)"></path>
+<path d="M300 130 Q410 22 520 130 Q410 214 300 130Z" fill="url(#iris)"></path>
+<g clip-path="url(#links)"><g class="pupille"><ellipse cx="150" cy="128" rx="13" ry="62" fill="#120F22"></ellipse><circle cx="168" cy="98" r="7" fill="#FFF8DC" opacity=".9"></circle></g></g>
+<g clip-path="url(#rechts)"><g class="pupille"><ellipse cx="410" cy="128" rx="13" ry="62" fill="#120F22"></ellipse><circle cx="428" cy="98" r="7" fill="#FFF8DC" opacity=".9"></circle></g></g>
+</g>
+</svg>
+</div>
+</div>
+</header>
+
+<main>
+<section id="streamplan" class="block zeile">
+<h2 class="h2 schulter">Streamplan</h2>
+<p class="lead">Viermal die Woche, immer ab 17:30 Uhr. Wenn sich was ändert, steht es zuerst im Discord.</p>
+<div class="woche">
+<div class="tag" data-d="1"><b>Mo</b><span></span><em></em></div>
+<div class="tag" data-d="2"><b>Di</b><span></span><em></em></div>
+<div class="tag" data-d="3"><b>Mi</b><span></span><em></em></div>
+<div class="tag" data-d="4"><b>Do</b><span></span><em></em></div>
+<div class="tag" data-d="5"><b>Fr</b><span></span><em></em></div>
+<div class="tag" data-d="6"><b>Sa</b><span></span><em></em></div>
+<div class="tag" data-d="0"><b>So</b><span></span><em></em></div>
+</div>
+</section>
+
+<section class="block zeile">
+<a class="portal" href="/zydiasmp">
+<div class="rechts">
+<img src="logo.webp" alt="ZydiaSMP">
+<p>Mein eigener Magie-Server für Java und Bedrock. Saison 1 startet am 28. Dezember um 18 Uhr.</p>
+<span class="ip">itszydia.de</span>
+<span class="k1">So kommst du drauf</span>
+</div>
+</a>
+</section>
+
+<section id="kanaele" class="block zeile">
+<h2 class="h2 schulter">Hier findest du mich</h2>
+<p class="lead">Überall unter demselben Namen.</p>
+<ul class="liste">
+<li><a href="https://www.twitch.tv/itszydia"><strong>Twitch</strong><span>Live Mo, Mi, Fr und So ab 17:30 Uhr</span><small>itszydia</small></a></li>
+<li><a href="https://www.youtube.com/@itszydia?sub_confirmation=1"><strong>YouTube</strong><span>Highlights, Reactions und Gaming</span><small>@itszydia</small></a></li>
+<li><a href="https://www.instagram.com/itszydia"><strong>Instagram</strong><span>Clips und Einblicke hinter die Kamera</span><small>itszydia</small></a></li>
+<li><a href="https://discord.com/invite/sN49GNCjgE"><strong>Discord</strong><span>The Fam: Community und Ankündigungen</span><small>Beitreten</small></a></li>
+</ul>
+</section>
+
+</main>
+
+<footer class="fuss">
+<div class="zeile">
+<span>© 2026 ItsZydia</span>
+
+</div>
+</footer>
+</div>
+<script>
+
+const STREAMTAGE = [1, 3, 5, 0];
+const START = 17 * 60 + 30, ENDE = 22 * 60;
+const NAMEN = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+const WT = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+function berlinJetzt() {
+  try {
+    const t = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(p => { t[p.type] = p.value; });
+    return { tag: WT[t.weekday], min: (+t.hour % 24) * 60 + (+t.minute) };
+  } catch (e) { const d = new Date(); return { tag: d.getDay(), min: d.getHours() * 60 + d.getMinutes() }; }
+}
+(function(){
+const j=berlinJetzt();const live=STREAMTAGE.includes(j.tag)&&j.min>=START&&j.min<ENDE;
+const st=document.getElementById('st'),sz=document.getElementById('sz');
+if(live){document.getElementById('status').classList.add('live');st.textContent='Heute ist Streamtag';sz.textContent='seit 17:30 Uhr';}
+else{for(let i=0;i<8;i++){const d=(j.tag+i)%7;if(STREAMTAGE.includes(d)&&(i>0||j.min<START)){const diff=i*1440+START-j.min;
+st.textContent='Nächster Stream: '+(i===0?'heute':i===1?'morgen':NAMEN[d])+', 17:30 Uhr';
+sz.textContent=diff<60?'in '+diff+' Min':diff<1440?'in '+Math.round(diff/60)+' Std':'in '+Math.round(diff/1440)+' Tagen';break;}}}
+document.querySelectorAll('.tag').forEach(t=>{const d=+t.dataset.d,an=STREAMTAGE.includes(d);if(an)t.classList.add('an');if(d===j.tag){t.classList.add('heute');t.querySelector('em').textContent='Heute';}
+t.querySelector('span').textContent=an?'ab 17:30 Uhr':'frei';});
+const held=document.getElementById('held'),a=held.querySelector('.augen');
+held.addEventListener('mousemove',e=>{const r=a.getBoundingClientRect();
+const dx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/1.2))),dy=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height*1.5)));
+a.style.setProperty('--ex',(dx*44).toFixed(1)+'px');a.style.setProperty('--ey',(dy*22).toFixed(1)+'px');});
+})();
+</script>
+</body>
+</html>

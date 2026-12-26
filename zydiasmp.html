@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZydiaSMP – Magie-Survival für Java und Bedrock</title>
+<meta name="description" content="Minecraft-Server mit echter Magie: Zauber, Clans, Battlepass und Handel. Java und Bedrock. Adresse: itszydia.de">
+<meta property="og:title" content="ZydiaSMP – Magie-Survival für Java und Bedrock">
+<meta property="og:description" content="Minecraft-Server mit echter Magie: Zauber, Clans, Battlepass und Handel. Java und Bedrock. Adresse: itszydia.de">
+<meta property="og:image" content="https://itszydia.de/zauberer.jpg">
+<meta property="og:url" content="https://itszydia.de/zydiasmp">
+<meta name="theme-color" content="#150A24">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Instrument Sans';src:url(instrument-sans.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:'Jacquarda Bastarda 9';src:url(jacquarda-bastarda-9.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Big Shoulders Display';src:url(big-shoulders.woff) format('woff');font-weight:700 900;font-display:swap}
+
+:root{--nacht:#150A24;--amethyst:#2B1450;--rand:#4A2A7A;--arkan:#B84DFF;--gold:#F5B83D;--pergament:#F7EEDD;--daemmer:#B4A6CF}
+body{margin:0;background:var(--nacht)}
+.z{background:var(--nacht);color:var(--pergament);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.z :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.zeile{box-sizing:border-box;width:100%;max-width:1120px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px)}
+.gotisch{font-family:'Jacquarda Bastarda 9',serif;font-weight:400;letter-spacing:.01em;line-height:1}
+
+.held{position:relative;min-height:min(100vh,980px);display:flex;flex-direction:column;background:url(zauberer.jpg) center 30%/cover no-repeat}
+.held::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,10,36,.55) 0%,rgba(21,10,36,0) 22%,rgba(21,10,36,0) 38%,rgba(21,10,36,.82) 62%,var(--nacht) 88%)}
+.held>*{position:relative;z-index:1}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
+.marke{font-weight:700;font-size:18px;text-decoration:none;letter-spacing:.04em}
+.navlinks{display:flex;gap:26px;align-items:center;flex-wrap:wrap;font-weight:500}
+.navlinks a{text-decoration:none;color:var(--pergament);opacity:.85}
+.navlinks a:hover{opacity:1;color:var(--gold)}
+.navlinks .discord{opacity:1;border:1.5px solid var(--pergament);padding:8px 18px;border-radius:999px}
+.navlinks .discord:hover{border-color:var(--gold)}
+.heldinhalt{margin-top:auto;padding-bottom:72px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.logo{width:min(560px,86vw);height:auto;filter:drop-shadow(0 10px 40px rgba(184,77,255,.45))}
+.unter{margin:0;max-width:34em;font-size:20px;color:var(--pergament)}
+.adresse{display:flex;align-items:center;gap:6px;background:rgba(43,20,80,.85);border:1.5px solid var(--gold);border-radius:14px;padding:6px 6px 6px 22px;box-shadow:0 0 0 6px rgba(245,184,61,.08)}
+.adresse b{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:.01em;color:var(--gold)}
+.kopier{margin-left:12px;border:0;cursor:pointer;background:var(--gold);color:var(--nacht);font:700 16px 'Instrument Sans',sans-serif;padding:0 18px;min-height:48px;border-radius:10px}
+.kopier:hover{background:#FFD06A}
+.uhr{display:flex;gap:10px;align-items:flex-end;justify-content:center;flex-wrap:wrap}
+.uhr .vor{font-size:16px;color:var(--daemmer);width:100%}
+.zahl{display:flex;flex-direction:column;align-items:center;min-width:76px}
+.zahl strong{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.05}
+.zahl>span{font-size:14px;color:var(--daemmer)}
+.offen{font-size:22px;font-weight:600;color:var(--gold)}
+
+.block{padding-top:96px}
+.h2{font-size:clamp(48px,6vw,68px);color:var(--gold);margin:0 0 14px}
+.lead{margin:0 0 36px;color:var(--daemmer);max-width:36em}
+.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px}
+.weg{border:1.5px solid var(--rand);border-radius:18px;padding:30px 30px 26px;background:linear-gradient(160deg,rgba(43,20,80,.9),rgba(21,10,36,.9))}
+.weg h3{margin:0 0 4px;font-size:22px}
+.weg .ver{margin:0 0 22px;color:var(--daemmer);font-size:15px}
+.weg ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.weg li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid rgba(74,42,122,.6)}
+.weg li::before{content:counter(s);font-family:'Jacquarda Bastarda 9',serif;font-size:28px;color:var(--gold);line-height:1}
+.weg code{font:700 17px 'Instrument Sans',sans-serif;color:var(--gold)}
+
+.buch{display:grid;grid-template-columns:minmax(220px,300px) 1fr;border:1.5px solid var(--rand);border-radius:22px;overflow:hidden;background:var(--amethyst)}
+.kapitel{display:flex;flex-direction:column;padding:14px;gap:4px;background:rgba(21,10,36,.55);border-right:1.5px solid var(--rand)}
+.kapitel button{all:unset;cursor:pointer;padding:13px 16px;border-radius:12px;font-weight:600;color:var(--daemmer)}
+.kapitel button:hover{color:var(--pergament);background:rgba(74,42,122,.45)}
+.kapitel button[aria-selected="true"]{color:var(--nacht);background:var(--gold)}
+.kapitel button:focus-visible{outline:3px solid var(--arkan);outline-offset:-3px}
+.seite{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:16px;min-height:300px}
+.seite h3{margin:0;font-size:clamp(40px,5vw,56px);color:var(--pergament)}
+.seite p{margin:0;max-width:34em;font-size:18px}
+.seite ul{margin:4px 0 0;padding-left:20px;color:var(--daemmer);display:flex;flex-direction:column;gap:6px}
+.seite .tipp{margin-top:auto;color:var(--gold);font-weight:600}
+
+.zwei{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.discordblock{display:flex;flex-direction:column;gap:12px;justify-content:space-between;text-decoration:none;border-radius:22px;padding:36px;background:#3B2A8C;border:1.5px solid #5B4BC4}
+.discordblock:hover{border-color:var(--pergament)}
+.discordblock strong{font-size:clamp(30px,3.4vw,40px);line-height:1.1}
+.discordblock>span{color:#D9D3FF}
+.discordblock .knopf{align-self:flex-start;background:var(--pergament);color:#2A1D6B;font-weight:700;padding:12px 22px;border-radius:999px;margin-top:10px}
+.shopblock{display:flex;flex-direction:column;gap:10px;text-decoration:none;border-radius:22px;padding:36px;border:1.5px dashed var(--gold)}
+.shopblock:hover{background:rgba(245,184,61,.06)}
+.shopblock strong{font-size:26px;color:var(--gold);line-height:1.15}
+.shopblock>span{color:var(--daemmer)}
+.shoplink{margin-top:auto;color:var(--gold)!important;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+.regeln{margin:0;padding:0;list-style:none;columns:2 300px;column-gap:48px}
+.regeln li{break-inside:avoid;display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rand)}
+.regeln li b{font-family:'Jacquarda Bastarda 9',serif;font-weight:400;font-size:32px;color:var(--gold);line-height:1}
+.regeln li span{font-weight:600}
+.regeln li small{display:block;font-weight:400;font-size:15px;color:var(--daemmer)}
+
+.fuss{margin-top:110px;border-top:1px solid var(--rand)}
+.fuss .zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:36px;font-size:14px;color:var(--daemmer)}
+.fuss nav{display:flex;gap:22px}
+
+@media (max-width:760px){
+.buch{grid-template-columns:1fr}
+.kapitel{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1.5px solid var(--rand)}
+.kapitel button{white-space:nowrap}
+.zwei{grid-template-columns:1fr}
+.navlinks a:not(.discord){display:none}
+.zahl{min-width:62px}.zahl strong{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+</style>
+</head>
+<body>
+<div class="z">
+
+<header class="held">
+<nav class="nav zeile" aria-label="Hauptmenü">
+<a class="marke" href="/">ITSZYDIA</a>
+<div class="navlinks">
+<a href="#beitreten">Beitreten</a>
+<a href="#zauberbuch">Was dich erwartet</a>
+<a href="#regeln">Regeln</a>
+<a class="discord" href="https://discord.gg/jfDKawhyb2">Discord</a>
+</div>
+</nav>
+<div class="heldinhalt zeile">
+<img class="logo" src="logo.webp" alt="ZydiaSMP">
+<p class="unter">Survival mit Zauberstab: Zauber lernen, Clans gründen, mit Runen handeln. Java und Bedrock spielen auf derselben Welt.</p>
+<div class="adresse">
+<b>itszydia.de</b>
+<button class="kopier" id="kopier">Adresse kopieren</button>
+</div>
+<div class="uhr" role="timer" aria-live="off" id="uhr">
+<span class="vor">Saison 1 startet am Montag, 28. Dezember, um 18 Uhr</span>
+<div class="zahl"><strong id="cd-t">0</strong><span>Tage</span></div>
+<div class="zahl"><strong id="cd-h">00</strong><span>Std</span></div>
+<div class="zahl"><strong id="cd-m">00</strong><span>Min</span></div>
+<div class="zahl"><strong id="cd-s">00</strong><span>Sek</span></div>
+</div>
+<p class="offen" id="offen" hidden>Saison 1 läuft. Komm rein!</p>
+</div>
+</header>
+
+<main>
+<section id="beitreten" class="block zeile">
+<h2 class="h2 gotisch">So kommst du drauf</h2>
+<p class="lead">Du brauchst nur Minecraft. Mods oder ein extra Launcher sind nicht nötig, das Ressourcenpaket lädt der Server automatisch.</p>
+<div class="wege">
+<div class="weg">
+<h3>Java Edition (PC)</h3>
+<p class="ver">Version 1.21.6 bis 26.4</p>
+<ol>
+<li><span>Minecraft starten und <b>Mehrspieler</b> öffnen</span></li>
+<li><span>Auf <b>Server hinzufügen</b> klicken</span></li>
+<li><span>Als Adresse <code>itszydia.de</code> eintragen</span></li>
+<li><span>Beitreten und das Ressourcenpaket annehmen</span></li>
+</ol>
+</div>
+<div class="weg">
+<h3>Bedrock (Handy, Konsole, Windows)</h3>
+<p class="ver">Neueste Bedrock-Version</p>
+<ol>
+<li><span><b>Spielen</b> und dann den Reiter <b>Server</b> öffnen</span></li>
+<li><span>Ganz unten <b>Server hinzufügen</b> wählen</span></li>
+<li><span>Adresse <code>play.itszydia.de</code>, Port <code>25827</code></span></li>
+<li><span>Speichern und beitreten</span></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="zauberbuch" class="block zeile">
+<h2 class="h2 gotisch">Was dich erwartet</h2>
+<p class="lead">Blättere durch das Zauberbuch. Alles davon gibt es ab dem ersten Tag.</p>
+<div class="buch">
+<div class="kapitel" role="tablist" aria-label="Kapitel">
+<button role="tab" aria-selected="false" data-k="magie">Magie</button>
+<button role="tab" aria-selected="false" data-k="clans">Clans und Flaggen</button>
+<button role="tab" aria-selected="false" data-k="pass">Battlepass</button>
+<button role="tab" aria-selected="false" data-k="handel">Handel und Runen</button>
+<button role="tab" aria-selected="false" data-k="arena">Arena</button>
+<button role="tab" aria-selected="false" data-k="mit">Zusammen spielen</button>
+</div>
+<div class="seite" role="tabpanel">
+<h3 class="gotisch" id="k-titel"></h3>
+<p id="k-text"></p>
+<ul><li id="k-p0"></li><li id="k-p1"></li><li id="k-p2"></li></ul>
+<span class="tipp" id="k-tipp"></span>
+</div>
+</div>
+</section>
+
+<section class="block zeile">
+<div class="zwei">
+<a class="discordblock" href="https://discord.gg/jfDKawhyb2">
+<strong>Ankündigungen, Support und Clan-Suche gibt es im Discord.</strong>
+<span>Dort erfährst du zuerst von Events, Updates und Wartungen.</span>
+<span class="knopf">Discord beitreten</span>
+</a>
+<a class="shopblock" href="https://zydiasmp.tebex.store">
+<strong>Den Server unterstützen</strong>
+<span>Im Shop gibt es Z-Coins und den Premium-Pass. Damit kaufst du Optik, keine Vorteile im Kampf. Zum Start gibt es 10 % Rabatt.</span>
+<span class="shoplink">Zum Shop</span>
+</a>
+</div>
+</section>
+
+<section id="regeln" class="block zeile">
+<h2 class="h2 gotisch">Die Regeln</h2>
+<p class="lead">Kurz und klar. Wer dagegen verstößt, fliegt.</p>
+<ol class="regeln">
+<li><b>1</b><span>Respekt<small>Keine Beleidigungen, kein Mobbing, kein Spam.</small></span></li>
+<li><b>2</b><span>Keine Hacks<small>Kein X-Ray, keine Cheat-Clients, keine unfairen Mods.</small></span></li>
+<li><b>3</b><span>Keine Bugs ausnutzen<small>Fehler gefunden? Melde ihn im Discord.</small></span></li>
+<li><b>4</b><span>Kein Betrug<small>Abgemacht ist abgemacht, auch beim Handeln.</small></span></li>
+<li><b>5</b><span>Keine Fremdwerbung<small>Keine Links zu anderen Servern oder Shops.</small></span></li>
+</ol>
+</section>
+</main>
+
+<footer class="fuss">
+<div class="zeile">
+<span>© 2026 ItsZydia. ZydiaSMP ist kein offizielles Minecraft-Produkt und gehört nicht zu Mojang oder Microsoft.</span>
+
+</div>
+</footer>
+</div>
+<script>
+
+const KAPITEL = {
+  magie: { titel: 'Magie', text: 'Mit Zauberstab und Zauberbuch wirkst du echte Zauber. Jeder Zauber kostet Mana, und mit der Zeit schaltest du stärkere frei.', p: ['Über 20 Zauber in 5 Stufen', 'Zaubertisch, Tinten und Manakristalle', 'Mana wächst mit dir mit'], tipp: 'Tipp: Im Spiel zeigt dir /wiki jeden Zauber.' },
+  clans: { titel: 'Clans und Flaggen', text: 'Gründe mit Freunden einen Clan. Eure Herz-Flagge schützt die Basis vor Fremden.', p: ['Freunde per Klick einladen', 'Herz-Flagge schützt eure Basis', 'Gemeinsam bauen, handeln und kämpfen'], tipp: 'Tipp: Mitspieler findest du im Discord unter Clan-Suche.' },
+  pass: { titel: 'Battlepass', text: 'Jeden Tag gibt es neue Aufgaben. Wer sie schafft, steigt Stufe für Stufe auf und holt sich Belohnungen.', p: ['Tägliche Aufgaben', 'Gratis-Belohnung auf jeder Stufe', 'Premium-Pass mit extra Optik'], tipp: 'Tipp: /battlepass zeigt deinen Fortschritt.' },
+  handel: { titel: 'Handel und Runen', text: 'Runen sind das Geld auf ZydiaSMP. Du verdienst sie mit Spawnern, Aufträgen und Handel mit anderen.', p: ['Auktionshaus für alles, was du loswerden willst', 'Bestellungen: andere liefern, was du suchst', 'Spawner, die für dich Beute sammeln'], tipp: 'Tipp: Spawner-Beute verkaufst du mit einem Klick für Runen.' },
+  arena: { titel: 'Arena', text: 'Lust auf Kampf? In der Arena trittst du gegen andere an oder hältst Wellen von Monstern stand.', p: ['PvP-Warteschlange für faire Duelle', 'Wellen-Modus gegen Monster', 'Ganz friedlich spielen geht auch'], tipp: 'Tipp: Mit /mobs schaltest du Monster für dich an oder aus.' },
+  mit: { titel: 'Zusammen spielen', text: 'Ob PC, Handy oder Konsole: Alle landen auf derselben Welt und können miteinander reden.', p: ['Crossplay zwischen Java und Bedrock', 'Voice-Chat für Spieler in deiner Nähe', 'Bis zu 3 Homes und /rtp für jeden'], tipp: 'Tipp: Für den Voice-Chat brauchst du die Mod Simple Voice Chat.' }
+};
+const START = Date.UTC(2026, 11, 28, 17, 0, 0);
+const zwei = n => String(n).padStart(2, '0');
+const $ = id => document.getElementById(id);
+function kapitel(k){const K=KAPITEL[k];$('k-titel').textContent=K.titel;$('k-text').textContent=K.text;K.p.forEach((t,i)=>$('k-p'+i).textContent=t);$('k-tipp').textContent=K.tipp;
+document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k)));}
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>kapitel(b.dataset.k)));
+kapitel('magie');
+$('kopier').addEventListener('click',()=>{try{navigator.clipboard.writeText('itszydia.de');}catch(e){}$('kopier').textContent='Kopiert!';setTimeout(()=>$('kopier').textContent='Adresse kopieren',1800);});
+function uhr(){const rest=Math.max(0,START-Date.now());if(!rest){$('uhr').hidden=true;$('uhr').style.display='none';$('offen').hidden=false;return;}
+const s=Math.floor(rest/1000);$('cd-t').textContent=Math.floor(s/86400);$('cd-h').textContent=zwei(Math.floor(s%86400/3600));$('cd-m').textContent=zwei(Math.floor(s%3600/60));$('cd-s').textContent=zwei(s%60);setTimeout(uhr,1000);}
+uhr();
+</script>
+</body>
+</html>
