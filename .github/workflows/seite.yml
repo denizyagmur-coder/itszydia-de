@@ -33,9 +33,19 @@ jobs:
             echo "Kein PANEL_KEY hinterlegt - Seite ohne neue Preise."
             exit 0
           fi
-          curl -sf -H "Authorization: Bearer $PANEL_KEY" -H "Accept: application/json" \
-            "https://play.hosting-minecraft.eu/api/client/servers/5a589284/files/contents?file=%2Fplugins%2FSkript%2Flogs%2Fmarktpreise.log" \
-            -o markt.log || { echo "Abruf fehlgeschlagen - alte Preise bleiben."; exit 0; }
+          echo "Key-Laenge: ${#PANEL_KEY} Zeichen (vollstaendig sind es 48)"
+          code=$(curl -s -o markt.log -w "%{http_code}" \
+            -H "Authorization: Bearer $PANEL_KEY" \
+            -H "Accept: Application/vnd.pterodactyl.v1+json" \
+            -H "User-Agent: itszydia-preise/1.0 (+https://itszydia.de)" \
+            "https://play.hosting-minecraft.eu/api/client/servers/5a589284/files/contents?file=%2Fplugins%2FSkript%2Flogs%2Fmarktpreise.log")
+          echo "Antwort vom Panel: HTTP $code"
+          if [ "$code" != "200" ]; then
+            head -c 300 markt.log | tr -d '\r' ; echo
+            echo "Abruf fehlgeschlagen - alte Preise bleiben."
+            rm -f markt.log
+            exit 0
+          fi
           python3 -c "
           import json
           z=[l for l in open('markt.log',encoding='utf-8',errors='ignore').read().splitlines() if '{' in l]
