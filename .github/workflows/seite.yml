@@ -68,6 +68,49 @@ jobs:
               print('preise.json und verlauf.json aktualisiert:', len(nr), 'Runden')
           PY
           rm -f markt.log
+          code2=$(curl -s -o alle.log -w "%{http_code}" \
+            -H "Authorization: Bearer $PANEL_KEY" \
+            -H "Accept: Application/vnd.pterodactyl.v1+json" \
+            -H "User-Agent: itszydia-preise/1.0 (+https://itszydia.de)" \
+            "https://play.hosting-minecraft.eu/api/client/servers/5a589284/files/contents?file=%2Fplugins%2FSkript%2Flogs%2Fallepreise.log")
+          echo "Alle Item-Preise: HTTP $code2"
+          if [ "$code2" = "200" ]; then
+          python3 - <<'PY'
+          import json, re, urllib.request
+          def hol(u):
+              return json.load(urllib.request.urlopen(u, timeout=30))
+          de = {}
+          try:
+              m = hol('https://piston-meta.mojang.com/mc/game/version_manifest_v2.json')
+              v = next(x for x in m['versions'] if x['id'] == m['latest']['release'])
+              idx = hol(hol(v['url'])['assetIndex']['url'])
+              h = idx['objects']['minecraft/lang/de_de.json']['hash']
+              de = hol('https://resources.download.minecraft.net/%s/%s' % (h[:2], h))
+              print('Deutsche Namen geladen, Version', m['latest']['release'])
+          except Exception as e:
+              print('Deutsche Namen nicht geladen:', e)
+          zeilen = [l for l in open('alle.log', encoding='utf-8', errors='ignore').read().splitlines() if '{' in l]
+          if zeilen:
+              j = json.loads(zeilen[-1][zeilen[-1].index('{'):])
+              extra = {"bottle o' enchanting": 'experience_bottle', 'redstone dust': 'redstone', 'nether quartz': 'quartz'}
+              items, fehlt, gesehen = [], [], set()
+              for name, p in j['items']:
+                  if re.match(r'^\d', name) or name in ('air', 'cave air', 'void air'):
+                      continue
+                  iid = extra.get(name) or name.replace("o'", 'o_').replace("'", '').replace(' ', '_')
+                  n = de.get('item.minecraft.' + iid) or de.get('block.minecraft.' + iid)
+                  if not n:
+                      fehlt.append(name)
+                      n = name[:1].upper() + name[1:]
+                  if (n, p) in gesehen:
+                      continue
+                  gesehen.add((n, p))
+                  items.append({'e': name, 'n': n, 'p': p})
+              json.dump({'zeit': j['zeit'], 'items': items}, open('alle.json', 'w', encoding='utf-8'), ensure_ascii=False)
+              print('alle.json:', len(items), 'Items,', len(fehlt), 'ohne deutschen Namen:', ', '.join(fehlt[:80]))
+          PY
+          fi
+          rm -f alle.log
 
       - uses: actions/configure-pages@v5
 
