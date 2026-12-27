@@ -133,6 +133,21 @@ a{color:inherit}
 .tab td.name button[aria-expanded="true"]::before{transform:rotate(45deg)}
 .tab td.name button:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:4px}
 .tab tbody tr.zeile{cursor:pointer}.tab tbody tr.zeile:hover{background:rgba(43,20,80,.55)}
+.werkzeug{position:sticky;top:0;z-index:5;background:var(--nacht);padding:10px 0 6px}
+.werkzeug .suche{margin:0 0 12px}
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.chip{all:unset;cursor:pointer;border:1.5px solid var(--rand);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;color:var(--daemmer)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--nacht)}
+.chip:focus-visible,.mehr:focus-visible,.sort select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sort{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--daemmer)}
+.sort select{background:var(--amethyst);color:var(--pergament);border:1.5px solid var(--rand);border-radius:12px;padding:8px 12px;font:600 15px 'Instrument Sans',sans-serif}
+.marke-markt{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;color:var(--arkan);border:1px solid var(--arkan);border-radius:999px;padding:1px 8px;vertical-align:2px}
+.fest{color:var(--daemmer)}
+.mehrbox{text-align:center;margin-top:26px}
+.mehr[hidden]{display:none!important}
+.mehr{all:unset;cursor:pointer;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:12px 26px;font-weight:700}
+.info{margin:2px 0 10px;color:var(--daemmer);font-size:15px}
+.info code{color:var(--pergament);background:var(--amethyst);padding:1px 7px;border-radius:6px}
 .spark{display:block}
 .detail td{padding:6px 12px 26px;background:rgba(43,20,80,.35)}
 .chart{position:relative;max-width:760px}
@@ -144,24 +159,34 @@ a{color:inherit}
 .tip b{color:var(--gold)}
 .kennz{display:flex;flex-wrap:wrap;gap:22px;margin:4px 0 10px;font-size:14px;color:var(--daemmer)}
 .kennz b{color:var(--pergament);font-variant-numeric:tabular-nums}
-@media (max-width:760px){.tab th:nth-child(3),.tab td:nth-child(3),.tab th:nth-child(4),.tab td:nth-child(4),.tab th:nth-child(5),.tab td:nth-child(5){display:none}.detail td{display:table-cell!important}}
+@media (max-width:760px){.tab th:nth-child(3),.tab td:nth-child(3),.tab th:nth-child(4),.tab td:nth-child(4){display:none}.sort{margin-left:0;width:100%}.detail td{display:table-cell!important}}
 </style>
 </head>
 <body><div class="z">
 <header class="zeile nav" style="display:flex">
 <a class="marke" href="/">ITSZYDIA</a>
-<div class="navlinks"><a href="/zydiasmp">ZydiaSMP</a><a href="/zydiasmp#beitreten">Beitreten</a><a class="discord" href="https://discord.gg/jfDKawhyb2">Discord</a></div>
+<div class="navlinks"><a href="/zydiasmp">ZydiaSMP</a><a href="/zydiasmp#beitreten">Beitreten</a><a href="/preise" aria-current="page">Preise</a><a class="discord" href="https://discord.gg/jfDKawhyb2">Discord</a></div>
 </header>
 <main class="zeile">
 <section class="pkopf">
 <h1 class="gotisch">Marktpreise</h1>
-<p>So viele Runen zahlt der Server gerade pro Stück. Die Preise ändern sich alle 12 Stunden: Was viel verkauft wurde, wird billiger, was selten verkauft wird, steigt bis zu 20 % über den Normalpreis. Im Spiel siehst du sie mit <b>/preise</b>. Klick auf einen Gegenstand, um seinen Preisverlauf zu sehen.</p>
-<div class="stand"><span>Stand: <b id="stand">–</b></span><span>Nächste Änderung: <b id="naechste">–</b></span></div>
+<p>Was zahlt der Server für deine Items? Hier steht jeder Gegenstand, den du mit <b>/sell</b> oder beim Händler verkaufen kannst – direkt vom ZydiaSMP-Server, zweimal am Tag aktualisiert. Die <b>Marktgüter</b> ändern ihren Preis alle 12 Stunden: Was viel verkauft wurde, wird billiger, was selten verkauft wird, steigt bis zu 20 % über den Normalpreis. Alle anderen Items haben einen festen Preis.</p>
+<div class="stand"><span>Stand: <b id="stand">–</b></span><span>Nächste Änderung: <b id="naechste">–</b></span><span><b id="anzahl">–</b> Items</span></div>
 </section>
-<input class="suche" id="suche" type="search" placeholder="Gegenstand suchen, z. B. Diamant" aria-label="Gegenstand suchen">
-<table class="tab"><thead><tr><th>Gegenstand</th><th class="num">Pro Stück</th><th class="num">Pro Stack</th><th>Trend</th><th class="num">Zum Normalpreis</th><th>Letzte 7 Tage</th></tr></thead><tbody id="zeilen"></tbody></table>
+<div class="werkzeug">
+<input class="suche" id="suche" type="search" placeholder="Item suchen, z. B. Diamant, Eichenstamm, Netherite" aria-label="Item suchen" autocomplete="off">
+<div class="filter" role="group" aria-label="Anzeigen">
+<button type="button" class="chip" data-f="alle" aria-pressed="true">Alle Items</button>
+<button type="button" class="chip" data-f="markt" aria-pressed="false">Nur Marktgüter</button>
+<label class="sort">Sortieren <select id="sort"><option value="teuer">Teuerste zuerst</option><option value="billig">Günstigste zuerst</option><option value="name">Name A–Z</option><option value="aend">Größte Änderung</option></select></label>
+</div>
+</div>
+<table class="tab"><thead><tr><th>Gegenstand</th><th class="num">Pro Stück</th><th class="num">Pro Stack</th><th>Markt</th><th>Letzte 7 Tage</th></tr></thead><tbody id="zeilen"></tbody></table>
 <p class="leer" id="leer" hidden>Die Preise werden gerade geladen. Schau in ein paar Minuten noch mal vorbei.</p>
+<p class="leer" id="nichts" hidden>Kein Item gefunden. Probier es auf Englisch (z. B. „oak log“) oder mit einem kürzeren Wort.</p>
+<div class="mehrbox"><button type="button" class="mehr" id="mehr" hidden>Mehr anzeigen</button></div>
 </main>
+
 <footer class="fuss"><div class="zeile"><span>© 2026 ItsZydia. ZydiaSMP ist kein offizielles Minecraft-Produkt und gehört nicht zu Mojang oder Microsoft.</span></div></footer>
 </div>
 <script>
@@ -169,14 +194,14 @@ const zahl=n=>n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionD
 const zeit=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' Uhr';
 const tag=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit'});
 const runde=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit'}).replace(/ Uhr$/,'')+' Uhr';
-const NS='http://www.w3.org/2000/svg';
-let alle=[],verlauf={z:[],p:{}},offen=null;
+const NS='http://www.w3.org/2000/svg',SEITE=60;
+let alle=[],verlauf={z:[],p:{}},offen=null,filter='alle',zeige=SEITE;
 
 function reihe(k){const v=verlauf.p[k]||[];const r=[];v.forEach((p,i)=>{if(p!=null)r.push([verlauf.z[i],p]);});return r;}
 
 function spark(k){
   const r=reihe(k).slice(-14),w=96,h=26;
-  if(r.length<2)return '<span class="gleich">–</span>';
+  if(r.length<2)return '';
   const ps=r.map(x=>x[1]),lo=Math.min(...ps),hi=Math.max(...ps),sp=(hi-lo)||1;
   const pt=r.map((x,i)=>[(i/(r.length-1))*(w-6)+3,h-3-((x[1]-lo)/sp)*(h-6)]);
   const d=pt.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
@@ -186,8 +211,10 @@ function spark(k){
 
 function grossChart(p){
   const box=document.createElement('div');
-  const r=reihe(p.k),normal=p.p/(p.f||1);
-  if(r.length<2){box.innerHTML='<p class="gleich" style="margin:10px 0">Der Verlauf startet gerade. Nach ein paar Preiswechseln (alle 12 Stunden) siehst du hier die Kurve.</p>';return box;}
+  const im='<p class="info">Im Spiel heißt es <code>'+p.e+'</code> – z. B. für <code>/orders neu '+p.e.replace(/ /g,'_')+'</code>.</p>';
+  if(!p.m){box.innerHTML='<p class="info">Fester Preis: Dieses Item ist kein Marktgut, sein Preis ändert sich nicht.</p>'+im;return box;}
+  const r=reihe(p.e),normal=p.p/(p.f||1);
+  if(r.length<2){box.innerHTML='<p class="info">Marktgut: Der Preis ändert sich alle 12 Stunden. Der Verlauf startet gerade, nach ein paar Preiswechseln siehst du hier die Kurve.</p>'+im;return box;}
   const ps=r.map(x=>x[1]);
   const lo0=Math.min(...ps,normal),hi0=Math.max(...ps,normal),pad=((hi0-lo0)||hi0*0.1||1)*0.15;
   const lo=Math.max(0,lo0-pad),hi=hi0+pad;
@@ -202,16 +229,15 @@ function grossChart(p){
   for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3,yy=y(v).toFixed(1);g+='<line class="gitter" x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'"/><text class="achse" x="'+(L-8)+'" y="'+(+yy+4)+'" text-anchor="end">'+zahl(v)+'</text>';}
   const n=Math.min(5,r.length),seen={};
   for(let i=0;i<n;i++){const q=r[Math.round(i*(r.length-1)/((n-1)||1))],lab=tag(q[0]);if(seen[lab])continue;seen[lab]=1;
-    const xx=x(q[0]);g+='<text class="achse" x="'+xx.toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===n-1?'end':'middle')+'">'+lab+'</text>';}
+    g+='<text class="achse" x="'+x(q[0]).toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===n-1?'end':'middle')+'">'+lab+'</text>';}
   g+='<line class="normal" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(normal).toFixed(1)+'" y2="'+y(normal).toFixed(1)+'"/>';
-  const d=r.map((q,i)=>(i?'L':'M')+x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join(' ');
-  g+='<path d="'+d+'" fill="none" stroke="#F5B83D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
-  g+='<line id="kreuz" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="#B4A6CF" stroke-width="1" visibility="hidden"/>';
-  g+='<circle id="punkt" r="5" fill="#F5B83D" stroke="#150A24" stroke-width="2" visibility="hidden"/>';
-  g+='<rect x="'+L+'" y="0" width="'+(W-L-R)+'" height="'+H+'" fill="transparent" id="flaeche"/>';
+  g+='<path d="'+r.map((q,i)=>(i?'L':'M')+x(q[0]).toFixed(1)+' '+y(q[1]).toFixed(1)).join(' ')+'" fill="none" stroke="#F5B83D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  g+='<line class="kreuz" x1="0" x2="0" y1="'+T+'" y2="'+(H-B)+'" stroke="#B4A6CF" stroke-width="1" visibility="hidden"/>';
+  g+='<circle class="punkt" r="5" fill="#F5B83D" stroke="#150A24" stroke-width="2" visibility="hidden"/>';
+  g+='<rect class="flaeche" x="'+L+'" y="0" width="'+(W-L-R)+'" height="'+H+'" fill="transparent"/>';
   svg.innerHTML=g;c.appendChild(svg);
   const tip=document.createElement('div');tip.className='tip';tip.hidden=true;c.appendChild(tip);
-  const kreuz=svg.querySelector('#kreuz'),punkt=svg.querySelector('#punkt'),fl=svg.querySelector('#flaeche');
+  const kreuz=svg.querySelector('.kreuz'),punkt=svg.querySelector('.punkt'),fl=svg.querySelector('.flaeche');
   function zeig(cx){const b=svg.getBoundingClientRect(),sx=(cx-b.left)*W/b.width;let best=0,bd=1e9;
     r.forEach((q,i)=>{const dd=Math.abs(x(q[0])-sx);if(dd<bd){bd=dd;best=i;}});
     const q=r[best],px=x(q[0]),py=y(q[1]);
@@ -221,28 +247,60 @@ function grossChart(p){
     tip.style.left=(px*b.width/W)+'px';tip.style.top=(py*b.height/H)+'px';}
   function weg(){kreuz.setAttribute('visibility','hidden');punkt.setAttribute('visibility','hidden');tip.hidden=true;}
   fl.addEventListener('pointermove',e=>zeig(e.clientX));fl.addEventListener('pointerdown',e=>zeig(e.clientX));fl.addEventListener('pointerleave',weg);
-  box.appendChild(c);return box;
+  box.appendChild(c);box.insertAdjacentHTML('beforeend',im);return box;
 }
 
-function zeigen(f){const tb=document.getElementById('zeilen');tb.innerHTML='';const q=(f||'').toLowerCase();
-alle.filter(p=>p.n.toLowerCase().includes(q)).forEach(p=>{const tr=document.createElement('tr');tr.className='zeile';
-const t=p.t>0?['hoch','▲ gestiegen']:p.t<0?['runter','▼ gefallen']:['gleich','● gleich'];const pr=Math.round((p.f-1)*100);
-tr.innerHTML='<td class="name"><button type="button" aria-expanded="false"></button></td><td class="num">'+zahl(p.p)+'</td><td class="num">'+zahl(p.p*64)+'</td><td class="'+t[0]+'">'+t[1]+'</td><td class="num '+(pr>0?'hoch':pr<0?'runter':'gleich')+'">'+(pr>0?'+':'')+pr+' %</td><td>'+spark(p.k)+'</td>';
-const bt=tr.querySelector('button');bt.textContent=p.n;
-const auf=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('detail')){nx.remove();bt.setAttribute('aria-expanded','false');offen=null;return;}
-  document.querySelectorAll('tr.detail').forEach(d=>{d.previousElementSibling.querySelector('button').setAttribute('aria-expanded','false');d.remove();});
-  const dt=document.createElement('tr');dt.className='detail';const td=document.createElement('td');td.colSpan=6;td.appendChild(grossChart(p));dt.appendChild(td);tr.after(dt);bt.setAttribute('aria-expanded','true');offen=p.k;};
-bt.addEventListener('click',e=>{e.stopPropagation();auf();});tr.addEventListener('click',auf);
-tb.appendChild(tr);if(offen===p.k)auf();});}
+const norm=t=>t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[_\s]+/g,' ').trim();
+
+function liste(){
+  const q=norm(document.getElementById('suche').value),so=document.getElementById('sort').value;
+  let l=alle.filter(p=>(filter==='alle'||p.m)&&(!q||p.s.includes(q)));
+  const aend=p=>p.m?Math.abs((p.f||1)-1):-1;
+  l.sort(so==='billig'?(a,b)=>a.p-b.p||a.n.localeCompare(b.n,'de'):so==='name'?(a,b)=>a.n.localeCompare(b.n,'de'):so==='aend'?(a,b)=>aend(b)-aend(a)||b.p-a.p:(a,b)=>b.p-a.p||a.n.localeCompare(b.n,'de'));
+  return l;
+}
+
+function zeigen(){
+  const tb=document.getElementById('zeilen');tb.innerHTML='';
+  const l=liste();
+  document.getElementById('nichts').hidden=l.length>0||!alle.length;
+  l.slice(0,zeige).forEach(p=>{
+    const tr=document.createElement('tr');tr.className='zeile';
+    let mk='<td class="fest">fest</td>';
+    if(p.m){const pr=Math.round(((p.f||1)-1)*100);const c=pr>0?'hoch':pr<0?'runter':'gleich';
+      mk='<td class="'+c+'">'+(pr>0?'▲ +'+pr+' %':pr<0?'▼ '+pr+' %':'● normal')+'</td>';}
+    tr.innerHTML='<td class="name"><button type="button" aria-expanded="false"></button>'+(p.m?'<span class="marke-markt">Markt</span>':'')+'</td><td class="num">'+zahl(p.p)+'</td><td class="num">'+zahl(p.p*64)+'</td>'+mk+'<td>'+(p.m?spark(p.e):'')+'</td>';
+    const bt=tr.querySelector('button');bt.textContent=p.n;
+    const auf=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('detail')){nx.remove();bt.setAttribute('aria-expanded','false');offen=null;return;}
+      document.querySelectorAll('tr.detail').forEach(d=>{d.previousElementSibling.querySelector('button').setAttribute('aria-expanded','false');d.remove();});
+      const dt=document.createElement('tr');dt.className='detail';const td=document.createElement('td');td.colSpan=5;td.appendChild(grossChart(p));dt.appendChild(td);tr.after(dt);bt.setAttribute('aria-expanded','true');offen=p.e;};
+    bt.addEventListener('click',e=>{e.stopPropagation();auf();});tr.addEventListener('click',auf);
+    tb.appendChild(tr);if(offen===p.e)auf();});
+  const m=document.getElementById('mehr');m.hidden=l.length<=zeige;m.textContent='Mehr anzeigen ('+(l.length-zeige)+' weitere)';
+}
 
 Promise.all([
-  fetch('preise.json',{cache:'no-store'}).then(r=>r.json()),
+  fetch('preise.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>({preise:[]})),
+  fetch('alle.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
   fetch('verlauf.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
-]).then(([d,v])=>{alle=(d.preise||[]);if(v&&v.z)verlauf=v;
+]).then(([d,a,v])=>{
+  if(v&&v.z)verlauf=v;
+  const markt={};(d.preise||[]).forEach(m=>markt[m.k]=m);
+  const map={};
+  ((a&&a.items)||[]).forEach(i=>{map[i.e]={e:i.e,n:i.n,p:i.p};});
+  Object.values(markt).forEach(m=>{map[m.k]=Object.assign(map[m.k]||{e:m.k},{n:m.n,p:m.p,f:m.f,t:m.t,m:true});});
+  alle=Object.values(map);alle.forEach(p=>p.s=norm(p.n+' '+p.e));
   if(!alle.length){document.getElementById('leer').hidden=false;return;}
-  document.getElementById('stand').textContent=zeit(d.zeit);document.getElementById('naechste').textContent=zeit(d.naechste);zeigen('');})
-.catch(()=>{document.getElementById('leer').hidden=false;});
-document.getElementById('suche').addEventListener('input',e=>{offen=null;zeigen(e.target.value);});
+  if(d.zeit)document.getElementById('stand').textContent=zeit(d.zeit);
+  if(d.naechste)document.getElementById('naechste').textContent=zeit(d.naechste);
+  document.getElementById('anzahl').textContent=alle.length.toLocaleString('de-DE');
+  const h=decodeURIComponent(location.hash.slice(1));if(h){document.getElementById('suche').value=h;}
+  zeigen();
+});
+document.getElementById('suche').addEventListener('input',()=>{zeige=SEITE;offen=null;zeigen();});
+document.getElementById('sort').addEventListener('change',()=>{zeige=SEITE;zeigen();});
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));zeige=SEITE;zeigen();}));
+document.getElementById('mehr').addEventListener('click',()=>{zeige+=SEITE*2;zeigen();});
 </script>
 </body>
 </html>
