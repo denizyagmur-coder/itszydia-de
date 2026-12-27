@@ -148,6 +148,12 @@ a{color:inherit}
 .mehr{all:unset;cursor:pointer;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:12px 26px;font-weight:700}
 .info{margin:2px 0 10px;color:var(--daemmer);font-size:15px}
 .info code{color:var(--pergament);background:var(--amethyst);padding:1px 7px;border-radius:6px}
+.ende{display:flex;align-items:center;justify-content:flex-end;gap:14px}
+.mehrinfo{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--arkan);color:var(--pergament);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+.mehrinfo::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+tr.auf .mehrinfo::after{transform:translateY(2px) rotate(-135deg)}
+tr.zeile:hover .mehrinfo,tr.auf .mehrinfo{background:var(--arkan)}
+.tipp{margin:0 0 4px;font-size:14px;color:var(--daemmer)}
 .spark{display:block}
 .detail td{padding:6px 12px 26px;background:rgba(43,20,80,.35)}
 .chart{position:relative;max-width:760px}
@@ -159,7 +165,7 @@ a{color:inherit}
 .tip b{color:var(--gold)}
 .kennz{display:flex;flex-wrap:wrap;gap:22px;margin:4px 0 10px;font-size:14px;color:var(--daemmer)}
 .kennz b{color:var(--pergament);font-variant-numeric:tabular-nums}
-@media (max-width:760px){.tab th:nth-child(3),.tab td:nth-child(3),.tab th:nth-child(4),.tab td:nth-child(4){display:none}.sort{margin-left:0;width:100%}.detail td{display:table-cell!important}}
+@media (max-width:760px){.tab th:nth-child(3),.tab td:nth-child(3),.tab th:nth-child(4),.tab td:nth-child(4){display:none}.sort{margin-left:0;width:100%}.ende .spark{display:none}.detail td{display:table-cell!important}}
 </style>
 </head>
 <body><div class="z">
@@ -180,8 +186,9 @@ a{color:inherit}
 <button type="button" class="chip" data-f="markt" aria-pressed="false">Nur Marktgüter</button>
 <label class="sort">Sortieren <select id="sort"><option value="teuer">Teuerste zuerst</option><option value="billig">Günstigste zuerst</option><option value="name">Name A–Z</option><option value="aend">Größte Änderung</option></select></label>
 </div>
+<p class="tipp">Tipp: Klick auf ein Item, dann klappt sein Preisverlauf auf.</p>
 </div>
-<table class="tab"><thead><tr><th>Gegenstand</th><th class="num">Pro Stück</th><th class="num">Pro Stack</th><th>Markt</th><th>Letzte 7 Tage</th></tr></thead><tbody id="zeilen"></tbody></table>
+<table class="tab"><thead><tr><th>Gegenstand</th><th class="num">Pro Stück</th><th class="num">Pro Stack</th><th>Markt</th><th style="text-align:right">Verlauf &amp; Infos</th></tr></thead><tbody id="zeilen"></tbody></table>
 <p class="leer" id="leer" hidden>Die Preise werden gerade geladen. Schau in ein paar Minuten noch mal vorbei.</p>
 <p class="leer" id="nichts" hidden>Kein Item gefunden. Probier es auf Englisch (z. B. „oak log“) oder mit einem kürzeren Wort.</p>
 <div class="mehrbox"><button type="button" class="mehr" id="mehr" hidden>Mehr anzeigen</button></div>
@@ -269,11 +276,11 @@ function zeigen(){
     let mk='<td class="fest">fest</td>';
     if(p.m){const pr=Math.round(((p.f||1)-1)*100);const c=pr>0?'hoch':pr<0?'runter':'gleich';
       mk='<td class="'+c+'">'+(pr>0?'▲ +'+pr+' %':pr<0?'▼ '+pr+' %':'● normal')+'</td>';}
-    tr.innerHTML='<td class="name"><button type="button" aria-expanded="false"></button>'+(p.m?'<span class="marke-markt">Markt</span>':'')+'</td><td class="num">'+zahl(p.p)+'</td><td class="num">'+zahl(p.p*64)+'</td>'+mk+'<td>'+(p.m?spark(p.e):'')+'</td>';
+    tr.innerHTML='<td class="name"><button type="button" aria-expanded="false"></button>'+(p.m?'<span class="marke-markt">Markt</span>':'')+'</td><td class="num">'+zahl(p.p)+'</td><td class="num">'+zahl(p.p*64)+'</td>'+mk+'<td><div class="ende">'+(p.m?spark(p.e):'')+'<span class="mehrinfo">'+(p.m?'Verlauf':'Infos')+'</span></div></td>';
     const bt=tr.querySelector('button');bt.textContent=p.n;
-    const auf=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('detail')){nx.remove();bt.setAttribute('aria-expanded','false');offen=null;return;}
-      document.querySelectorAll('tr.detail').forEach(d=>{d.previousElementSibling.querySelector('button').setAttribute('aria-expanded','false');d.remove();});
-      const dt=document.createElement('tr');dt.className='detail';const td=document.createElement('td');td.colSpan=5;td.appendChild(grossChart(p));dt.appendChild(td);tr.after(dt);bt.setAttribute('aria-expanded','true');offen=p.e;};
+    const auf=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('detail')){nx.remove();tr.classList.remove('auf');bt.setAttribute('aria-expanded','false');offen=null;return;}
+      document.querySelectorAll('tr.detail').forEach(d=>{const v=d.previousElementSibling;v.classList.remove('auf');v.querySelector('button').setAttribute('aria-expanded','false');d.remove();});
+      const dt=document.createElement('tr');dt.className='detail';const td=document.createElement('td');td.colSpan=5;td.appendChild(grossChart(p));dt.appendChild(td);tr.after(dt);tr.classList.add('auf');bt.setAttribute('aria-expanded','true');offen=p.e;};
     bt.addEventListener('click',e=>{e.stopPropagation();auf();});tr.addEventListener('click',auf);
     tb.appendChild(tr);if(offen===p.e)auf();});
   const m=document.getElementById('mehr');m.hidden=l.length<=zeige;m.textContent='Mehr anzeigen ('+(l.length-zeige)+' weitere)';
