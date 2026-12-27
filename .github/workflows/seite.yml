@@ -46,15 +46,27 @@ jobs:
             rm -f markt.log
             exit 0
           fi
-          python3 -c "
+          python3 - <<'PY'
           import json
-          z=[l for l in open('markt.log',encoding='utf-8',errors='ignore').read().splitlines() if '{' in l]
-          if z:
-              j=z[-1][z[-1].index('{'):]
-              json.loads(j)
-              open('preise.json','w',encoding='utf-8').write(j)
-              print('preise.json aktualisiert')
-          "
+          runden = {}
+          for l in open('markt.log', encoding='utf-8', errors='ignore').read().splitlines():
+              if '{' not in l:
+                  continue
+              try:
+                  j = json.loads(l[l.index('{'):])
+              except Exception:
+                  continue
+              runden[(j['zeit'] - 18000) // 43200] = j
+          nr = sorted(runden)[-60:]
+          if nr:
+              open('preise.json', 'w', encoding='utf-8').write(json.dumps(runden[nr[-1]], ensure_ascii=False))
+              v = {'z': [r * 43200 + 18000 for r in nr], 'p': {}}
+              for i, r in enumerate(nr):
+                  for e in runden[r].get('preise', []):
+                      v['p'].setdefault(e['k'], [None] * len(nr))[i] = e['p']
+              open('verlauf.json', 'w', encoding='utf-8').write(json.dumps(v, ensure_ascii=False))
+              print('preise.json und verlauf.json aktualisiert:', len(nr), 'Runden')
+          PY
           rm -f markt.log
 
       - uses: actions/configure-pages@v5
