@@ -92,6 +92,12 @@ a{color:inherit}
 .regeln li span{font-weight:600}
 .regeln li small{display:block;font-weight:400;font-size:15px;color:var(--daemmer)}
 
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:36px}
+.mods div{border:1.5px solid var(--rand);border-radius:18px;padding:26px 28px}
+.mods h3{margin:0 0 12px;font-size:20px}
+.mods .ja h3{color:#7BD88F}.mods .nein h3{color:#FF7A66}
+.mods ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--daemmer)}
+.mods p{margin:14px 0 0;font-size:15px;color:var(--daemmer)}
 .fuss{margin-top:110px;border-top:1px solid var(--rand)}
 .fuss .zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:36px;font-size:14px;color:var(--daemmer)}
 .fuss nav{display:flex;gap:22px}
@@ -208,11 +214,27 @@ a{color:inherit}
 <p class="lead">Kurz und klar. Wer dagegen verstößt, fliegt.</p>
 <ol class="regeln">
 <li><b>1</b><span>Respekt<small>Keine Beleidigungen, kein Mobbing, kein Spam.</small></span></li>
-<li><b>2</b><span>Keine Hacks<small>Kein X-Ray, keine Cheat-Clients, keine unfairen Mods.</small></span></li>
+<li><b>2</b><span>Keine Hacks oder unfairen Mods<small>Kein X-Ray, Freecam, AutoTotem, Baritone oder Cheat-Clients.</small></span></li>
 <li><b>3</b><span>Keine Bugs ausnutzen<small>Fehler gefunden? Melde ihn im Discord.</small></span></li>
 <li><b>4</b><span>Kein Betrug<small>Abgemacht ist abgemacht, auch beim Handeln.</small></span></li>
 <li><b>5</b><span>Keine Fremdwerbung<small>Keine Links zu anderen Servern oder Shops.</small></span></li>
 </ol>
+<div class="mods">
+<div class="ja"><h3>Erlaubte Mods</h3><ul>
+<li>Sodium, Iris, OptiFine, Lithium, Shader</li>
+<li>Xaero's Minimap und World Map: Radar und Höhlenansicht schaltet der Server ab</li>
+<li>JourneyMap und VoxelMap nur ohne Radar und Höhlenansicht</li>
+<li>Distant Horizons, Simple Voice Chat, AppleSkin, Replay Mod, Zoom</li>
+<li>Litematica nur als Bauvorlage</li>
+</ul></div>
+<div class="nein"><h3>Verbotene Mods</h3><ul>
+<li>X-Ray, auch als Texturpaket</li>
+<li>Freecam und AutoTotem</li>
+<li>Cheat-Clients wie Meteor, Wurst oder LiquidBounce</li>
+<li>Baritone, Auto-Clicker und Makros</li>
+<li>ESP, Tracer, Kisten-Finder, Seed-Cracker, Litematica-Printer</li>
+</ul><p>Bei einer Mod unsicher? Frag im Discord, bevor du sie benutzt.</p></div>
+</div>
 </section>
 </main>
 
