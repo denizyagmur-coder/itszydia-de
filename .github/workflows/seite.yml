@@ -94,7 +94,9 @@ jobs:
               j = json.loads(zeilen[-1][zeilen[-1].index('{'):])
               extra = {"bottle o' enchanting": 'experience_bottle', 'redstone dust': 'redstone', 'nether quartz': 'quartz', 'bamboo raft with chest': 'bamboo_chest_raft', 'minecart with hopper': 'hopper_minecart', 'minecart with tnt': 'tnt_minecart', 'tnt block': 'tnt', 'ponder goat horn': 'goat_horn', 'flight 1 firework rocket': 'firework_rocket', 'tipped arrow of': 'tipped_arrow'}
               items, fehlt, gesehen = [], [], set()
-              for name, p in j['items']:
+              for row in j['items']:
+                  name, p = row[0], row[1]
+                  f = row[2] if len(row) > 2 else 1
                   if re.match(r'^\d', name) or name in ('air', 'cave air', 'void air'):
                       continue
                   iid = extra.get(name) or name.replace("o'", 'o_').replace("'", '').replace(' ', '_')
@@ -105,7 +107,7 @@ jobs:
                   if (n, p) in gesehen:
                       continue
                   gesehen.add((n, p))
-                  items.append({'e': name, 'n': n, 'p': p})
+                  items.append({'e': name, 'n': n, 'p': round(p * f, 2), 'f': f})
               json.dump({'zeit': j['zeit'], 'items': items}, open('alle.json', 'w', encoding='utf-8'), ensure_ascii=False)
               print('alle.json:', len(items), 'Items,', len(fehlt), 'ohne deutschen Namen:', ', '.join(fehlt[:80]))
           PY
