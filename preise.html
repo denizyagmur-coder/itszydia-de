@@ -176,21 +176,21 @@ tr.zeile:hover .mehrinfo,tr.auf .mehrinfo{background:var(--arkan)}
 <main class="zeile">
 <section class="pkopf">
 <h1 class="gotisch">Marktpreise</h1>
-<p>Was zahlt der Server für deine Items? Hier steht jeder Gegenstand, den du mit <b>/sell</b> oder beim Händler verkaufen kannst – direkt vom ZydiaSMP-Server, zweimal am Tag aktualisiert. Die <b>Marktgüter</b> ändern ihren Preis alle 12 Stunden: Was viel verkauft wurde, wird billiger, was selten verkauft wird, steigt bis zu 20 % über den Normalpreis. Alle anderen Items haben einen festen Preis.</p>
+<p>Was zahlt der Server für deine Items? Hier steht jeder Gegenstand, den du mit <b>/sell</b> oder beim Händler verkaufen kannst – direkt vom ZydiaSMP-Server, zweimal am Tag aktualisiert. Die <b>Marktgüter</b> ändern ihren Preis alle 12 Stunden: Was viel verkauft wurde, wird billiger, was selten verkauft wird, steigt bis zu 20 % über den Normalpreis. Auch alle anderen Items werden billiger, wenn sie massenhaft verkauft werden – einen Verlauf zeigen wir aber nur für die Marktgüter.</p>
 <div class="stand"><span>Stand: <b id="stand">–</b></span><span>Nächste Änderung: <b id="naechste">–</b></span><span><b id="anzahl">–</b> Items</span></div>
 </section>
 <div class="werkzeug">
 <input class="suche" id="suche" type="search" placeholder="Item suchen, z. B. Diamant, Eichenstamm, Netherite" aria-label="Item suchen" autocomplete="off">
 <div class="filter" role="group" aria-label="Anzeigen">
-<button type="button" class="chip" data-f="alle" aria-pressed="true">Alle Items</button>
-<button type="button" class="chip" data-f="markt" aria-pressed="false">Nur Marktgüter</button>
+<button type="button" class="chip" data-f="markt" aria-pressed="true">Marktgüter</button>
+<button type="button" class="chip" data-f="weitere" aria-pressed="false">Weitere Items</button>
 <label class="sort">Sortieren <select id="sort"><option value="teuer">Teuerste zuerst</option><option value="billig">Günstigste zuerst</option><option value="name">Name A–Z</option><option value="aend">Größte Änderung</option></select></label>
 </div>
 <p class="tipp">Tipp: Klick auf ein Item, dann klappt sein Preisverlauf auf.</p>
 </div>
 <table class="tab"><thead><tr><th>Gegenstand</th><th class="num">Pro Stück</th><th class="num">Pro Stack</th><th>Markt</th><th style="text-align:right">Verlauf &amp; Infos</th></tr></thead><tbody id="zeilen"></tbody></table>
 <p class="leer" id="leer" hidden>Die Preise werden gerade geladen. Schau in ein paar Minuten noch mal vorbei.</p>
-<p class="leer" id="nichts" hidden>Kein Item gefunden. Probier es auf Englisch (z. B. „oak log“) oder mit einem kürzeren Wort.</p>
+<p class="leer" id="nichts" hidden><span id="nichtstext">Kein Item gefunden. Probier es auf Englisch (z. B. „oak log“) oder mit einem kürzeren Wort.</span><br><button type="button" class="mehr" id="wechsel" hidden style="margin-top:16px"></button></p>
 <div class="mehrbox"><button type="button" class="mehr" id="mehr" hidden>Mehr anzeigen</button></div>
 </main>
 
@@ -202,7 +202,7 @@ const zeit=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',
 const tag=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit'});
 const runde=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit'}).replace(/ Uhr$/,'')+' Uhr';
 const NS='http://www.w3.org/2000/svg',SEITE=60;
-let alle=[],verlauf={z:[],p:{}},offen=null,filter='alle',zeige=SEITE;
+let alle=[],verlauf={z:[],p:{}},offen=null,filter='markt',zeige=SEITE;
 
 function reihe(k){const v=verlauf.p[k]||[];const r=[];v.forEach((p,i)=>{if(p!=null)r.push([verlauf.z[i],p]);});return r;}
 
@@ -219,7 +219,7 @@ function spark(k){
 function grossChart(p){
   const box=document.createElement('div');
   const im='<p class="info">Im Spiel heißt es <code>'+p.e+'</code> – z. B. für <code>/orders neu '+p.e.replace(/ /g,'_')+'</code>.</p>';
-  if(!p.m){box.innerHTML='<p class="info">Fester Preis: Dieses Item ist kein Marktgut, sein Preis ändert sich nicht.</p>'+im;return box;}
+  if(!p.m){box.innerHTML='<p class="info">Auch dieser Preis reagiert auf Verkäufe: Wird das Item massenhaft verkauft, sinkt er, danach erholt er sich wieder. Einen Verlauf speichern wir nur für die Marktgüter.</p>'+im;return box;}
   const r=reihe(p.e),normal=p.p/(p.f||1);
   if(r.length<2){box.innerHTML='<p class="info">Marktgut: Der Preis ändert sich alle 12 Stunden. Der Verlauf startet gerade, nach ein paar Preiswechseln siehst du hier die Kurve.</p>'+im;return box;}
   const ps=r.map(x=>x[1]);
@@ -259,10 +259,10 @@ function grossChart(p){
 
 const norm=t=>t.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[_\s]+/g,' ').trim();
 
-function liste(){
-  const q=norm(document.getElementById('suche').value),so=document.getElementById('sort').value;
-  let l=alle.filter(p=>(filter==='alle'||p.m)&&(!q||p.s.includes(q)));
-  const aend=p=>p.m?Math.abs((p.f||1)-1):-1;
+function liste(f){
+  f=f||filter;const q=norm(document.getElementById('suche').value),so=document.getElementById('sort').value;
+  let l=alle.filter(p=>(f==='markt'?p.m:!p.m)&&(!q||p.s.includes(q)));
+  const aend=p=>Math.abs((p.f||1)-1);
   l.sort(so==='billig'?(a,b)=>a.p-b.p||a.n.localeCompare(b.n,'de'):so==='name'?(a,b)=>a.n.localeCompare(b.n,'de'):so==='aend'?(a,b)=>aend(b)-aend(a)||b.p-a.p:(a,b)=>b.p-a.p||a.n.localeCompare(b.n,'de'));
   return l;
 }
@@ -271,11 +271,14 @@ function zeigen(){
   const tb=document.getElementById('zeilen');tb.innerHTML='';
   const l=liste();
   document.getElementById('nichts').hidden=l.length>0||!alle.length;
+  const w=document.getElementById('wechsel'),and=filter==='markt'?'weitere':'markt';
+  if(!l.length&&alle.length){const n=liste(and).length;w.hidden=!n;
+    document.getElementById('nichtstext').textContent=n?'Unter „'+(filter==='markt'?'Marktgüter':'Weitere Items')+'“ gibt es dazu nichts.':'Kein Item gefunden. Probier es auf Englisch (z. B. „oak log“) oder mit einem kürzeren Wort.';
+    w.textContent=n+' Treffer bei „'+(and==='markt'?'Marktgüter':'Weitere Items')+'“ anzeigen';w.onclick=()=>setzeFilter(and);}
   l.slice(0,zeige).forEach(p=>{
     const tr=document.createElement('tr');tr.className='zeile';
-    let mk='<td class="fest">fest</td>';
-    if(p.m){const pr=Math.round(((p.f||1)-1)*100);const c=pr>0?'hoch':pr<0?'runter':'gleich';
-      mk='<td class="'+c+'">'+(pr>0?'▲ +'+pr+' %':pr<0?'▼ '+pr+' %':'● normal')+'</td>';}
+    const pr=Math.round(((p.f||1)-1)*100),c=pr>0?'hoch':pr<0?'runter':'gleich';
+    const mk='<td class="'+c+'">'+(pr>0?'▲ +'+pr+' %':pr<0?'▼ '+pr+' %':'● normal')+'</td>';
     tr.innerHTML='<td class="name"><button type="button" aria-expanded="false"></button>'+(p.m?'<span class="marke-markt">Markt</span>':'')+'</td><td class="num">'+zahl(p.p)+'</td><td class="num">'+zahl(p.p*64)+'</td>'+mk+'<td><div class="ende">'+(p.m?spark(p.e):'')+'<span class="mehrinfo">'+(p.m?'Verlauf':'Infos')+'</span></div></td>';
     const bt=tr.querySelector('button');bt.textContent=p.n;
     const auf=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('detail')){nx.remove();tr.classList.remove('auf');bt.setAttribute('aria-expanded','false');offen=null;return;}
@@ -294,7 +297,7 @@ Promise.all([
   if(v&&v.z)verlauf=v;
   const markt={};(d.preise||[]).forEach(m=>markt[m.k]=m);
   const map={};
-  ((a&&a.items)||[]).forEach(i=>{map[i.e]={e:i.e,n:i.n,p:i.p};});
+  ((a&&a.items)||[]).forEach(i=>{map[i.e]={e:i.e,n:i.n,p:i.p,f:i.f||1};});
   Object.values(markt).forEach(m=>{map[m.k]=Object.assign(map[m.k]||{e:m.k},{n:m.n,p:m.p,f:m.f,t:m.t,m:true});});
   alle=Object.values(map);alle.forEach(p=>p.s=norm(p.n+' '+p.e));
   if(!alle.length){document.getElementById('leer').hidden=false;return;}
@@ -306,7 +309,8 @@ Promise.all([
 });
 document.getElementById('suche').addEventListener('input',()=>{zeige=SEITE;offen=null;zeigen();});
 document.getElementById('sort').addEventListener('change',()=>{zeige=SEITE;zeigen();});
-document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b?'true':'false'));zeige=SEITE;zeigen();}));
+function setzeFilter(f){filter=f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false'));zeige=SEITE;offen=null;zeigen();}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>setzeFilter(b.dataset.f)));
 document.getElementById('mehr').addEventListener('click',()=>{zeige+=SEITE*2;zeigen();});
 </script>
 </body>
