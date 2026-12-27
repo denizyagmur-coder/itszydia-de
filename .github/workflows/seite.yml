@@ -92,7 +92,7 @@ jobs:
           zeilen = [l for l in open('alle.log', encoding='utf-8', errors='ignore').read().splitlines() if '{' in l]
           if zeilen:
               j = json.loads(zeilen[-1][zeilen[-1].index('{'):])
-              extra = {"bottle o' enchanting": 'experience_bottle', 'redstone dust': 'redstone', 'nether quartz': 'quartz'}
+              extra = {"bottle o' enchanting": 'experience_bottle', 'redstone dust': 'redstone', 'nether quartz': 'quartz', 'bamboo raft with chest': 'bamboo_chest_raft', 'minecart with hopper': 'hopper_minecart', 'minecart with tnt': 'tnt_minecart', 'tnt block': 'tnt', 'ponder goat horn': 'goat_horn', 'flight 1 firework rocket': 'firework_rocket', 'tipped arrow of': 'tipped_arrow'}
               items, fehlt, gesehen = [], [], set()
               for name, p in j['items']:
                   if re.match(r'^\d', name) or name in ('air', 'cave air', 'void air'):
