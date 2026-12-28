@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ZydiaSMP – Magie-Survival für Java und Bedrock</title>
-<meta name="description" content="Minecraft-Server mit echter Magie: Zauber, Clans, Battlepass und Handel. Java und Bedrock. Adresse: itszydia.de">
-<meta property="og:title" content="ZydiaSMP – Magie-Survival für Java und Bedrock">
-<meta property="og:description" content="Minecraft-Server mit echter Magie: Zauber, Clans, Battlepass und Handel. Java und Bedrock. Adresse: itszydia.de">
+<title>ZydiaSMP: deutscher Minecraft-Server mit Magie (Java &amp; Bedrock)</title>
+<meta name="description" content="Deutscher Minecraft-SMP mit Magie: 23 Zauber lernen, Clan gründen, Basen raiden. Kostenlos für Java und Bedrock. IP: itszydia.de">
+<meta property="og:title" content="ZydiaSMP: deutscher Minecraft-Server mit Magie (Java &amp; Bedrock)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="ItsZydia">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="Deutscher Minecraft-SMP mit Magie: 23 Zauber lernen, Clan gründen, Basen raiden. Kostenlos für Java und Bedrock. IP: itszydia.de">
 <meta property="og:image" content="https://itszydia.de/zauberer.jpg">
 <meta property="og:url" content="https://itszydia.de/zydiasmp">
 <meta name="theme-color" content="#150A24">
+<link rel="canonical" href="https://itszydia.de/zydiasmp">
 <link rel="icon" href="favicon.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "GameServer", "name": "ZydiaSMP", "url": "https://itszydia.de/zydiasmp", "image": "https://itszydia.de/zauberer.jpg", "description": "Deutscher Minecraft-SMP mit Magie: 23 Zauber lernen, Clan gründen, Basen raiden. Kostenlos für Java und Bedrock. IP: itszydia.de", "game": {"@type": "VideoGame", "name": "Minecraft", "gamePlatform": ["Java Edition", "Bedrock Edition"]}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Was ist ZydiaSMP?", "acceptedAnswer": {"@type": "Answer", "text": "ZydiaSMP ist ein deutscher Minecraft-Server mit Magie. Du spielst ganz normales Survival, hast aber einen Zauberstab und lernst nach und nach 23 Zauber aus 9 Elementen."}}, {"@type": "Question", "name": "Wie lautet die IP von ZydiaSMP?", "acceptedAnswer": {"@type": "Answer", "text": "Java: itszydia.de. Bedrock: play.itszydia.de mit dem Port 25827."}}, {"@type": "Question", "name": "Welche Minecraft-Versionen gehen?", "acceptedAnswer": {"@type": "Answer", "text": "Mit Java kommst du mit den Versionen 1.21.6 bis 26.4 drauf. Bedrock läuft mit der neuesten Version auf Handy, Konsole und Windows."}}, {"@type": "Question", "name": "Kostet der Server etwas?", "acceptedAnswer": {"@type": "Answer", "text": "Nein, Mitspielen ist kostenlos. Du brauchst nur Minecraft."}}, {"@type": "Question", "name": "Ist Raiden erlaubt?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Basen und Spawner dürfen geraidet werden. Sicher sind nur eure Herz-Flagge und die Clan-Truhen daneben. Such dir also einen guten Platz."}}, {"@type": "Question", "name": "Gibt es Lootboxen oder ein Casino?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Auf ZydiaSMP gibt es kein Glücksspiel und keine Zufallskisten."}}]}]</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -112,6 +118,14 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+.h1zeile{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.2;font-weight:700;color:var(--gold);text-wrap:balance;text-shadow:0 2px 14px rgba(21,10,36,.95),0 0 4px rgba(21,10,36,.8)}
+.seite[hidden]{display:none}
+.fragen{display:flex;flex-direction:column;border-top:1px solid var(--rand);max-width:46em}
+.fragen details{border-bottom:1px solid var(--rand)}
+.fragen summary{cursor:pointer;padding:18px 0;font-weight:600;font-size:19px;color:var(--pergament)}
+.fragen summary:hover{color:var(--gold)}
+.fragen summary:focus-visible{outline:3px solid var(--arkan);outline-offset:3px}
+.fragen p{margin:0 0 20px;color:var(--daemmer);max-width:40em}
 </style>
 </head>
 <body>
@@ -129,7 +143,8 @@ a{color:inherit}
 </div>
 </nav>
 <div class="heldinhalt zeile">
-<img class="logo" src="logo.webp" alt="ZydiaSMP">
+<img class="logo" src="logo.webp" alt="ZydiaSMP – deutscher Magie-SMP für Minecraft">
+<h1 class="h1zeile">Der deutsche Minecraft-Server mit Magie</h1>
 <p class="unter">Survival mit Zauberstab: Zauber lernen, Clans gründen, mit Runen handeln. Java und Bedrock spielen auf derselben Welt.</p>
 <div class="adresse">
 <b>itszydia.de</b>
@@ -179,18 +194,48 @@ a{color:inherit}
 <p class="lead">Blättere durch das Zauberbuch. Alles davon gibt es ab dem ersten Tag.</p>
 <div class="buch">
 <div class="kapitel" role="tablist" aria-label="Kapitel">
-<button role="tab" aria-selected="false" data-k="magie">Magie</button>
+<button role="tab" aria-selected="true" data-k="magie">Magie</button>
 <button role="tab" aria-selected="false" data-k="clans">Clans und Flaggen</button>
 <button role="tab" aria-selected="false" data-k="pass">Battlepass</button>
 <button role="tab" aria-selected="false" data-k="handel">Handel und Runen</button>
 <button role="tab" aria-selected="false" data-k="arena">Arena</button>
 <button role="tab" aria-selected="false" data-k="mit">Zusammen spielen</button>
 </div>
-<div class="seite" role="tabpanel">
-<h3 class="gotisch" id="k-titel"></h3>
-<p id="k-text"></p>
-<ul><li id="k-p0"></li><li id="k-p1"></li><li id="k-p2"></li></ul>
-<span class="tipp" id="k-tipp"></span>
+<div class="seite" role="tabpanel" id="k-magie" data-seite="magie">
+<h3 class="gotisch">Magie</h3>
+<p>Mit Zauberstab und Zauberbuch wirkst du echte Zauber. Jeder Zauber kostet Mana, und mit der Zeit schaltest du stärkere frei.</p>
+<ul><li>23 Zauber aus 9 Elementen, jeder in 5 Stufen</li><li>Zaubertisch, Tinten und Manakristalle</li><li>Mana wächst mit dir mit</li></ul>
+<span class="tipp">Tipp: Im Spiel zeigt dir /wiki jeden Zauber.</span>
+</div>
+<div class="seite" role="tabpanel" id="k-clans" data-seite="clans" hidden>
+<h3 class="gotisch">Clans und Flaggen</h3>
+<p>Gründe mit Freunden einen Clan und stellt eure Herz-Flagge auf. Rundherum darf geraidet werden, also such dir einen guten Platz.</p>
+<ul><li>Freunde per Klick einladen</li><li>Zwei Clan-Truhen, die nur ihr öffnen könnt</li><li>Mit /flagge tp schnell zurück zur Basis</li></ul>
+<span class="tipp">Tipp: Mitspieler findest du im Discord unter Clan-Suche.</span>
+</div>
+<div class="seite" role="tabpanel" id="k-pass" data-seite="pass" hidden>
+<h3 class="gotisch">Battlepass</h3>
+<p>Jeden Tag gibt es neue Aufgaben. Wer sie schafft, steigt Stufe für Stufe auf und holt sich Belohnungen.</p>
+<ul><li>Tägliche Aufgaben</li><li>Gratis-Belohnung auf jeder Stufe</li><li>Premium-Pass mit extra Optik</li></ul>
+<span class="tipp">Tipp: /battlepass zeigt deinen Fortschritt.</span>
+</div>
+<div class="seite" role="tabpanel" id="k-handel" data-seite="handel" hidden>
+<h3 class="gotisch">Handel und Runen</h3>
+<p>Runen sind das Geld auf ZydiaSMP. Du verdienst sie mit Spawnern, Aufträgen und Handel mit anderen.</p>
+<ul><li>Auktionshaus für alles, was du loswerden willst</li><li>Bestellungen: andere liefern, was du suchst</li><li>Spawner, die für dich Beute sammeln</li></ul>
+<span class="tipp">Tipp: Spawner-Beute verkaufst du mit einem Klick für Runen.</span>
+</div>
+<div class="seite" role="tabpanel" id="k-arena" data-seite="arena" hidden>
+<h3 class="gotisch">Arena</h3>
+<p>Lust auf Kampf? In der Arena trittst du gegen andere an oder hältst Wellen von Monstern stand.</p>
+<ul><li>PvP-Warteschlange für faire Duelle</li><li>Wellen-Modus gegen Monster</li><li>Ganz friedlich spielen geht auch</li></ul>
+<span class="tipp">Tipp: Mit /mobs schaltest du Monster für dich an oder aus.</span>
+</div>
+<div class="seite" role="tabpanel" id="k-mit" data-seite="mit" hidden>
+<h3 class="gotisch">Zusammen spielen</h3>
+<p>Ob PC, Handy oder Konsole: Alle landen auf derselben Welt und können miteinander reden.</p>
+<ul><li>Crossplay zwischen Java und Bedrock</li><li>Voice-Chat für Spieler in deiner Nähe</li><li>Bis zu 3 Homes und /rtp für jeden</li></ul>
+<span class="tipp">Tipp: Für den Voice-Chat brauchst du die Mod Simple Voice Chat.</span>
 </div>
 </div>
 </section>
@@ -204,7 +249,7 @@ a{color:inherit}
 </a>
 <a class="shopblock" href="https://zydiasmp.tebex.store">
 <strong>Den Server unterstützen</strong>
-<span>Im Shop gibt es Z-Coins und den Premium-Pass. Damit kaufst du Optik, keine Vorteile im Kampf. Zum Start gibt es 10 % Rabatt.</span>
+<span>Im Shop gibt es Z-Coins und den Premium-Pass. Damit holst du dir im Spiel Skins, Rüstungen und Spawner. Zum Start gibt es im Spiel 10 % auf alles im /zshop.</span>
 <span class="shoplink">Zum Shop</span>
 </a>
 </div>
@@ -237,6 +282,17 @@ a{color:inherit}
 </ul><p>Bei einer Mod unsicher? Frag im Discord, bevor du sie benutzt.</p></div>
 </div>
 </section>
+<section id="fragen" class="block zeile">
+<h2 class="h2 gotisch">Häufige Fragen</h2>
+<div class="fragen">
+<details open><summary>Was ist ZydiaSMP?</summary><p>ZydiaSMP ist ein deutscher Minecraft-Server mit Magie. Du spielst ganz normales Survival, hast aber einen Zauberstab und lernst nach und nach 23 Zauber aus 9 Elementen.</p></details>
+<details><summary>Wie lautet die IP von ZydiaSMP?</summary><p>Java: itszydia.de. Bedrock: play.itszydia.de mit dem Port 25827.</p></details>
+<details><summary>Welche Minecraft-Versionen gehen?</summary><p>Mit Java kommst du mit den Versionen 1.21.6 bis 26.4 drauf. Bedrock läuft mit der neuesten Version auf Handy, Konsole und Windows.</p></details>
+<details><summary>Kostet der Server etwas?</summary><p>Nein, Mitspielen ist kostenlos. Du brauchst nur Minecraft.</p></details>
+<details><summary>Ist Raiden erlaubt?</summary><p>Ja. Basen und Spawner dürfen geraidet werden. Sicher sind nur eure Herz-Flagge und die Clan-Truhen daneben. Such dir also einen guten Platz.</p></details>
+<details><summary>Gibt es Lootboxen oder ein Casino?</summary><p>Nein. Auf ZydiaSMP gibt es kein Glücksspiel und keine Zufallskisten.</p></details>
+</div>
+</section>
 </main>
 
 <footer class="fuss">
@@ -248,21 +304,11 @@ a{color:inherit}
 </div>
 <script>
 
-const KAPITEL = {
-  magie: { titel: 'Magie', text: 'Mit Zauberstab und Zauberbuch wirkst du echte Zauber. Jeder Zauber kostet Mana, und mit der Zeit schaltest du stärkere frei.', p: ['Über 20 Zauber in 5 Stufen', 'Zaubertisch, Tinten und Manakristalle', 'Mana wächst mit dir mit'], tipp: 'Tipp: Im Spiel zeigt dir /wiki jeden Zauber.' },
-  clans: { titel: 'Clans und Flaggen', text: 'Gründe mit Freunden einen Clan. Eure Herz-Flagge schützt die Basis vor Fremden.', p: ['Freunde per Klick einladen', 'Herz-Flagge schützt eure Basis', 'Gemeinsam bauen, handeln und kämpfen'], tipp: 'Tipp: Mitspieler findest du im Discord unter Clan-Suche.' },
-  pass: { titel: 'Battlepass', text: 'Jeden Tag gibt es neue Aufgaben. Wer sie schafft, steigt Stufe für Stufe auf und holt sich Belohnungen.', p: ['Tägliche Aufgaben', 'Gratis-Belohnung auf jeder Stufe', 'Premium-Pass mit extra Optik'], tipp: 'Tipp: /battlepass zeigt deinen Fortschritt.' },
-  handel: { titel: 'Handel und Runen', text: 'Runen sind das Geld auf ZydiaSMP. Du verdienst sie mit Spawnern, Aufträgen und Handel mit anderen.', p: ['Auktionshaus für alles, was du loswerden willst', 'Bestellungen: andere liefern, was du suchst', 'Spawner, die für dich Beute sammeln'], tipp: 'Tipp: Spawner-Beute verkaufst du mit einem Klick für Runen.' },
-  arena: { titel: 'Arena', text: 'Lust auf Kampf? In der Arena trittst du gegen andere an oder hältst Wellen von Monstern stand.', p: ['PvP-Warteschlange für faire Duelle', 'Wellen-Modus gegen Monster', 'Ganz friedlich spielen geht auch'], tipp: 'Tipp: Mit /mobs schaltest du Monster für dich an oder aus.' },
-  mit: { titel: 'Zusammen spielen', text: 'Ob PC, Handy oder Konsole: Alle landen auf derselben Welt und können miteinander reden.', p: ['Crossplay zwischen Java und Bedrock', 'Voice-Chat für Spieler in deiner Nähe', 'Bis zu 3 Homes und /rtp für jeden'], tipp: 'Tipp: Für den Voice-Chat brauchst du die Mod Simple Voice Chat.' }
-};
 const START = Date.UTC(2026, 11, 28, 17, 0, 0);
 const zwei = n => String(n).padStart(2, '0');
 const $ = id => document.getElementById(id);
-function kapitel(k){const K=KAPITEL[k];$('k-titel').textContent=K.titel;$('k-text').textContent=K.text;K.p.forEach((t,i)=>$('k-p'+i).textContent=t);$('k-tipp').textContent=K.tipp;
-document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k)));}
+function kapitel(k){document.querySelectorAll('[data-seite]').forEach(s=>s.hidden=s.dataset.seite!==k);document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k)));}
 document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>kapitel(b.dataset.k)));
-kapitel('magie');
 $('kopier').addEventListener('click',()=>{try{navigator.clipboard.writeText('itszydia.de');}catch(e){}$('kopier').textContent='Kopiert!';setTimeout(()=>$('kopier').textContent='Adresse kopieren',1800);});
 function uhr(){const rest=Math.max(0,START-Date.now());if(!rest){$('uhr').hidden=true;$('uhr').style.display='none';$('offen').hidden=false;return;}
 const s=Math.floor(rest/1000);$('cd-t').textContent=Math.floor(s/86400);$('cd-h').textContent=zwei(Math.floor(s%86400/3600));$('cd-m').textContent=zwei(Math.floor(s%3600/60));$('cd-s').textContent=zwei(s%60);setTimeout(uhr,1000);}
