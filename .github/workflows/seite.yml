@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "20 5,17 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -68,11 +68,16 @@ jobs:
               print('preise.json und verlauf.json aktualisiert:', len(nr), 'Runden')
           PY
           rm -f markt.log
-          code2=$(curl -s -o alle.log -w "%{http_code}" \
-            -H "Authorization: Bearer $PANEL_KEY" \
-            -H "Accept: Application/vnd.pterodactyl.v1+json" \
-            -H "User-Agent: itszydia-preise/1.0 (+https://itszydia.de)" \
-            "https://play.hosting-minecraft.eu/api/client/servers/5a589284/files/contents?file=%2Fplugins%2FSkript%2Flogs%2Fallepreise.log")
+          # Aktueller Stand: eine Datei pro Tag, kurz nach Mitternacht noch die von gestern
+          for tag in "$(TZ=Europe/Berlin date +%F)" "$(TZ=Europe/Berlin date -d yesterday +%F)"; do
+            code2=$(curl -s -o alle.log -w "%{http_code}" \
+              -H "Authorization: Bearer $PANEL_KEY" \
+              -H "Accept: Application/vnd.pterodactyl.v1+json" \
+              -H "User-Agent: itszydia-preise/1.0 (+https://itszydia.de)" \
+              "https://play.hosting-minecraft.eu/api/client/servers/5a589284/files/contents?file=%2Fplugins%2FSkript%2Flogs%2Fpreise-${tag}.log")
+            if [ "$code2" = "200" ] && grep -q '"items"' alle.log; then break; fi
+            code2=404
+          done
           echo "Alle Item-Preise: HTTP $code2"
           if [ "$code2" = "200" ]; then
           python3 - <<'PY'
@@ -92,6 +97,8 @@ jobs:
           zeilen = [l for l in open('alle.log', encoding='utf-8', errors='ignore').read().splitlines() if '{' in l]
           if zeilen:
               j = json.loads(zeilen[-1][zeilen[-1].index('{'):])
+              if j.get('preise'):
+                  json.dump({'zeit': j['zeit'], 'naechste': j['naechste'], 'preise': j['preise']}, open('preise.json', 'w', encoding='utf-8'), ensure_ascii=False)
               extra = {"bottle o' enchanting": 'experience_bottle', 'redstone dust': 'redstone', 'nether quartz': 'quartz', 'bamboo raft with chest': 'bamboo_chest_raft', 'minecart with hopper': 'hopper_minecart', 'minecart with tnt': 'tnt_minecart', 'tnt block': 'tnt', 'ponder goat horn': 'goat_horn', 'flight 1 firework rocket': 'firework_rocket', 'tipped arrow of': 'tipped_arrow'}
               items, fehlt, gesehen = [], [], set()
               for row in j['items']:
