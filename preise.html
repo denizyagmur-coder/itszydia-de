@@ -479,7 +479,7 @@ function verkaufZeigen(){
     li.children[0].textContent=i+1;li.children[1].textContent=x.n;li.children[2].textContent=ganz(x.r);li.children[3].style.width=(x.r/mx*100)+'%';tl.append(li);});
   if(!top.length)tl.innerHTML='<li style="display:block;color:var(--daemmer)">Der Platz ist noch frei.</li>';
   const hi=$('hits');hi.innerHTML='';[...(tagD.items||[])].sort((a,b)=>b.a-a.a).slice(0,5).forEach(x=>{const li=document.createElement('li'),b=document.createElement('b');li.append(nameVon(x.i),b);b.textContent=ganz(x.a)+' Stück';hi.append(li);});
-  hoch($('zvk'),tagD.runen,n=>ganz(n));$('zvki').textContent='Runen für '+ganz(tagD.stueck)+' Items';
+  hoch($('zvk'),tagD.runen,n=>ganz(n));$('zvki').textContent='Runen für '+ganz(tagD.stueck)+' Items'+(Date.now()/1000<1798512740+86400?', gezählt seit 29.12., 4 Uhr':'');
   $('paar').hidden=false;$('zahlen').hidden=false;
 }
 
