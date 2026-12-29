@@ -507,7 +507,7 @@ function karteZeigen(){
 
 // ---- Kurven ----
 let wi=null,zeitraum=604800;
-function stufen(lo,hi){const d=(hi-lo)||1,r=Math.pow(10,Math.floor(Math.log10(d/3))),s=[1,2,2.5,5,10].map(x=>x*r).find(x=>d/x<=4)||r*10,o=[];for(let v=Math.ceil(lo/s-1e-9)*s;v<=hi+1e-9;v+=s)o.push(v);return o;}
+function stufen(lo,hi){const d=(hi-lo)||1,r=Math.pow(10,Math.floor(Math.log10(d/3))),s=[1,2,2.5,5,10].map(x=>x*r).find(x=>d/x<=4)||r*10,o=[];for(let v=Math.ceil(lo/s-1e-9)*s;v<=hi+1e-9;v+=s)o.push(v+0||0);return o;}
 function kurve(el,d,o){
   el.innerHTML='';if(d.length<2){el.innerHTML='<div class="warten"></div>';el.firstChild.textContent=o.leer;return;}
   const W=el.clientWidth,H=el.clientHeight,ps=d.map(x=>x[1]);let lo=Math.min(...ps),hi=Math.max(...ps);if(o.linie!=null){lo=Math.min(lo,o.linie);hi=Math.max(hi,o.linie);}if(o.flaeche)lo=0;
