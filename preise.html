@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marktpreise auf ZydiaSMP: was dein Loot gerade wert ist</title>
-<meta name="description" content="Aktuelle Ankaufspreise auf dem Minecraft-Server ZydiaSMP mit Verlauf. Die Preise ändern sich alle 12 Stunden.">
+<meta name="description" content="Aktuelle Ankaufspreise auf dem Minecraft-Server ZydiaSMP mit Verlauf. Die Preise ändern sich jede Stunde.">
 <meta property="og:title" content="Marktpreise auf ZydiaSMP">
-<meta property="og:description" content="Aktuelle Ankaufspreise auf dem Minecraft-Server ZydiaSMP mit Verlauf. Die Preise ändern sich alle 12 Stunden.">
+<meta property="og:description" content="Aktuelle Ankaufspreise auf dem Minecraft-Server ZydiaSMP mit Verlauf. Die Preise ändern sich jede Stunde.">
 <meta property="og:image" content="https://itszydia.de/zauberer.jpg">
 <meta property="og:url" content="https://itszydia.de/preise">
 <meta name="theme-color" content="#150A24">
@@ -19,6 +19,82 @@
 @font-face{font-family:'Jacquarda Bastarda 9';src:url(jacquarda-bastarda-9.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Big Shoulders Display';src:url(big-shoulders.woff) format('woff');font-weight:700 900;font-display:swap}
 
+[hidden]{display:none!important}
+.ticker{border-block:1.5px solid var(--rand);background:#1B0D30;overflow:hidden;white-space:nowrap}
+.ticker .band{display:inline-flex;animation:lauf 90s linear infinite;will-change:transform}
+.ticker:hover .band,.ticker:focus-within .band{animation-play-state:paused}
+.ticker button{all:unset;cursor:pointer;padding:11px 22px;font-size:15px;font-variant-numeric:tabular-nums}
+.ticker button:hover{background:var(--amethyst)}
+.ticker button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.ticker b{font-weight:600;margin-right:8px}
+@keyframes lauf{to{transform:translateX(-50%)}}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border-block:1.5px solid var(--rand);margin:8px 0 56px}
+.zahlen div{padding:22px 20px 20px 0}
+.zahlen div+div{border-left:1px solid var(--rand);padding-left:22px}
+.zahlen dt{color:var(--daemmer);font-size:15px}
+.zahlen dd{margin:2px 0 0;font-size:clamp(28px,3.2vw,38px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.zahlen small{display:block;font-size:14px;font-weight:500;color:var(--daemmer);line-height:1.4;margin-top:4px}
+.kachel{border:1.5px solid var(--rand);border-radius:18px;padding:24px 28px 18px;background:#1F0E38;position:relative}
+.kachel h2,.h2k{margin:0;font-size:24px;line-height:1.25}
+.kachel .kopfz{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.kachel .klein{margin:10px 0 6px;color:var(--daemmer);font-size:14.5px;max-width:62em}
+.paar{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:20px;margin-bottom:20px}
+.livepunkt{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;color:var(--daemmer)}
+.livepunkt::before{content:"";width:9px;height:9px;border-radius:50%;background:#7CD992;animation:puls 2s ease-out infinite}
+.livepunkt.weg::before{background:var(--daemmer);animation:none}
+@keyframes puls{0%{box-shadow:0 0 0 0 rgba(124,217,146,.55)}100%{box-shadow:0 0 0 10px rgba(124,217,146,0)}}
+.vkl{list-style:none;margin:12px 0 0;padding:0}
+.vkl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 152px 92px;gap:14px;align-items:baseline;padding:10px 8px;margin:0 -8px;border-top:1px solid rgba(74,42,122,.6);border-radius:4px}
+.vkl li.neu{animation:neuvk 2.6s ease-out}
+@keyframes neuvk{from{background:rgba(245,184,61,.32);transform:translateY(-14px);opacity:0}25%{transform:none;opacity:1}to{background:transparent}}
+.vkl .wer{font-weight:600;overflow-wrap:anywhere}
+.vkl .geld{color:var(--gold);font-weight:700;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vkl .wann{color:var(--daemmer);font-size:14.5px;text-align:right;white-space:nowrap}
+.vkl li.gross{background:linear-gradient(90deg,rgba(245,184,61,.17),rgba(245,184,61,.02))}
+.vkl li.gross .geld{font-size:19px}
+.funke{position:absolute;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);pointer-events:none;z-index:3}
+.topl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:16px}
+.hits{list-style:none;margin:10px 0 6px;padding:0}
+.hits li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid rgba(74,42,122,.6)}
+.hits b{font-variant-numeric:tabular-nums}
+.unter2{margin:30px 0 0;font-size:17px}
+.topl li{display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;align-items:baseline}
+.topl .platz{font:700 24px/1 'Instrument Sans',sans-serif;color:var(--daemmer);grid-row:span 2;align-self:center}
+.topl li:first-child .platz{color:var(--gold)}
+.topl .wer{font-weight:600;overflow-wrap:anywhere}
+.topl .geld{font-weight:700;font-variant-numeric:tabular-nums}
+.topl .balken{grid-column:2/4;height:6px;border-radius:0 4px 4px 0;background:var(--gold);min-width:3px;transition:width .8s ease-out}
+.topl li:not(:first-child) .balken{opacity:.55}
+.wahl{display:inline-flex;gap:6px;flex-wrap:wrap}
+.wahl button{all:unset;cursor:pointer;padding:7px 14px;border:1.5px solid var(--rand);border-radius:999px;font-size:14.5px;font-weight:600;color:var(--daemmer)}
+.wahl button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--nacht)}
+.wahl button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:20px}
+.zwei h3{margin:0;font-size:17px}
+.zwei .wert{margin:0 0 8px;font-size:15px;color:var(--daemmer)}
+.zwei .wert b{color:var(--pergament);font-size:26px;font-variant-numeric:tabular-nums;margin-right:8px}
+.graf{position:relative;height:230px}
+.graf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.graf .achse{fill:var(--daemmer);font:500 12.5px 'Instrument Sans',sans-serif}
+.graf .gitter{stroke:rgba(74,42,122,.7);stroke-width:1}
+.graf .normal{stroke:var(--daemmer);stroke-width:1;stroke-dasharray:4 5}
+.graf .warten{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--daemmer);font-size:15px;padding:0 20px}
+.karte{position:relative;height:clamp(300px,38vw,430px);margin-top:16px}
+.karte button{all:unset;box-sizing:border-box;position:absolute;cursor:pointer;border-radius:4px;padding:4px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;line-height:1.2;transition:filter .15s}
+.karte button:hover{filter:brightness(1.25)}
+.karte button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.karte b{font-weight:700}
+.karte span{font-size:13.5px;font-variant-numeric:tabular-nums}
+.legende{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--daemmer)}
+.legende i{width:150px;height:10px;border-radius:3px;background:linear-gradient(90deg,#B23A2E,#4B3D63,#23824A)}
+.rechner{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0 4px;font-size:15.5px}
+.rechner input{width:90px;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1.5px solid var(--rand);background:var(--amethyst);color:var(--pergament);font:600 16px 'Instrument Sans',sans-serif}
+.rechner b{color:var(--gold);font-variant-numeric:tabular-nums}
+.kachel.breit{margin-bottom:20px}
+.alle{margin:64px 0 16px}
+@media(max-width:860px){.paar,.zwei{grid-template-columns:1fr}.zahlen div+div{border-left:0;padding-left:0}.zahlen{grid-template-columns:1fr 1fr;column-gap:22px}.zahlen div{padding:16px 0 14px;border-top:1px solid rgba(74,42,122,.6)}.zahlen div:nth-child(-n+2){border-top:0}}
+@media(max-width:640px){.kachel{padding:20px 18px 14px}.vkl li{grid-template-columns:1fr auto;gap:2px 14px}.vkl .was{grid-row:2;grid-column:1}.vkl .geld{grid-row:1;grid-column:2}.vkl .wann{grid-row:2;grid-column:2}.karte{height:460px}}
+@media(prefers-reduced-motion:reduce){.vkl li.neu,.livepunkt::before,.ticker .band{animation:none}.ticker{overflow-x:auto}.topl .balken{transition:none}}
 :root{--nacht:#150A24;--amethyst:#2B1450;--rand:#4A2A7A;--arkan:#B84DFF;--gold:#F5B83D;--pergament:#F7EEDD;--daemmer:#B4A6CF}
 body{margin:0;background:var(--nacht)}
 .z{background:var(--nacht);color:var(--pergament);font:400 17px/1.6 'Instrument Sans',system-ui,sans-serif;min-height:100vh}
@@ -174,12 +250,48 @@ tr.zeile:hover .mehrinfo,tr.auf .mehrinfo{background:var(--arkan)}
 <a class="marke" href="/">ITSZYDIA</a>
 <div class="navlinks"><a href="/zydiasmp">ZydiaSMP</a><a href="/zydiasmp#beitreten">Beitreten</a><a href="/preise" aria-current="page">Preise</a><div class="dcwahl"><button type="button" class="discord" aria-expanded="false" aria-haspopup="true">Discord</button><div class="dcmenue" hidden><p>Welcher Discord?</p><a href="https://discord.gg/jfDKawhyb2"><b>ZydiaSMP</b><span>Minecraft-Server: Hilfe, Clans, Ankündigungen</span></a><a href="https://discord.com/invite/sN49GNCjgE"><b>The Fam</b><span>Meine Stream-Community</span></a></div></div></div>
 </header>
+<div class="ticker" id="ticker" hidden aria-label="Marktgüter im Schnelldurchlauf"><div class="band" id="band"></div></div>
 <main class="zeile">
 <section class="pkopf">
 <h1 class="gotisch">Marktpreise</h1>
-<p>Was zahlt der Server für deine Items? Hier steht jeder Gegenstand, den du mit <b>/sell</b> oder beim Händler verkaufen kannst – direkt vom ZydiaSMP-Server, jede Stunde aktualisiert. Die <b>Marktgüter</b> ändern ihren Preis jede Stunde: Was viel verkauft wurde, wird billiger, was selten verkauft wird, steigt bis zu 20 % über den Normalpreis. Auch alle anderen Items werden billiger, wenn sie massenhaft verkauft werden – einen Verlauf zeigen wir aber nur für die Marktgüter.</p>
-<div class="stand"><span>Stand: <b id="stand">–</b></span><span>Nächste Änderung: <b id="naechste">–</b></span><span><b id="anzahl">–</b> Items</span></div>
+<p>Was der ZydiaSMP-Server für deine Items zahlt, wer gerade verkauft und wohin die Wirtschaft läuft. Jede Stunde gibt es neue Preise: Was viel verkauft wird, wird billiger. Was liegen bleibt, wird teurer.</p>
 </section>
+<dl class="zahlen" id="zahlen" hidden>
+<div><dt>Runen im Umlauf</dt><dd id="zgeld">–</dd><small id="zgeldi"></small></div>
+<div><dt>Inflation</dt><dd id="zinf">–</dd><small id="zinfi"></small></div>
+<div><dt>Verkauft in 24 Stunden</dt><dd id="zvk">–</dd><small id="zvki"></small></div>
+<div><dt>Spieler online</dt><dd id="zon">–</dd><small>gerade jetzt</small></div>
+<div><dt>Neue Preise in</dt><dd id="zuhr">–</dd><small>immer zur vollen Stunde</small></div>
+</dl>
+<div class="paar" id="paar" hidden>
+<section class="kachel" id="verkauft" aria-labelledby="vktitel">
+<div class="kopfz"><h2 id="vktitel">Zuletzt verkauft</h2><span class="livepunkt" id="livepunkt">live vom Server</span></div>
+<ol class="vkl" id="vkliste"></ol>
+<p class="klein">Verkäufe an den Server ab 1 Rune. Du willst hier nicht mit Namen stehen? Schalte im Spiel unter <b>/settings</b> die Rangliste aus.</p>
+</section>
+<section class="kachel" aria-labelledby="toptitel">
+<h2 id="toptitel">Beste Verkäufer</h2>
+<p class="klein">Runen vom Server in den letzten 24 Stunden</p>
+<ol class="topl" id="topliste"></ol>
+<h3 class="unter2">Am meisten verkauft</h3>
+<ul class="hits" id="hits"></ul>
+</section>
+</div>
+<section class="kachel breit" id="inflation" hidden aria-labelledby="inftitel">
+<div class="kopfz"><h2 id="inftitel">Inflation auf ZydiaSMP</h2><div class="wahl" role="group" aria-label="Zeitraum"><button type="button" data-z="86400" aria-pressed="false">24 Stunden</button><button type="button" data-z="604800" aria-pressed="true">7 Tage</button><button type="button" data-z="0" aria-pressed="false">Alles</button></div></div>
+<p class="klein">Kommen mehr Runen ins Spiel, als ausgegeben werden, ist jede einzelne weniger wert. Der Preisindex zeigt, wie teuer die Marktgüter im Schnitt sind: 100 ist normal.</p>
+<div class="zwei">
+<div><h3>Runen im Umlauf</h3><p class="wert"><b id="gwert">–</b><span id="gdiff"></span></p><div class="graf" id="ggeld"></div></div>
+<div><h3>Preisindex</h3><p class="wert"><b id="iwert">–</b><span id="idiff"></span></p><div class="graf" id="gindex"></div></div>
+</div>
+</section>
+<section class="kachel breit" id="marktkarte" hidden aria-labelledby="kartentitel">
+<div class="kopfz"><h2 id="kartentitel">Marktkarte</h2><span class="legende">billiger <i></i> teurer als normal</span></div>
+<p class="klein">Je größer die Fläche, desto mehr Runen gab es in 24 Stunden dafür. Klick auf ein Item, um seinen Preis zu sehen.</p>
+<div class="karte" id="karte"></div>
+</section>
+<h2 class="h2k alle" id="alle">Alle Preise</h2>
+<div class="stand" style="margin:0 0 18px"><span>Stand: <b id="stand">–</b></span><span>Nächste Änderung: <b id="naechste">–</b></span><span><b id="anzahl">–</b> Items</span></div>
 <div class="werkzeug">
 <input class="suche" id="suche" type="search" placeholder="Item suchen, z. B. Diamant, Eichenstamm, Netherite" aria-label="Item suchen" autocomplete="off">
 <div class="filter" role="group" aria-label="Anzeigen">
@@ -203,6 +315,8 @@ const zeit=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',
 const tag=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit'});
 const runde=u=>new Date(u*1000).toLocaleString('de-DE',{timeZone:'Europe/Berlin',weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit'}).replace(/ Uhr$/,'')+' Uhr';
 const NS='http://www.w3.org/2000/svg',SEITE=60;
+const LIVE='https://zydiasmp.dynmap.me';
+const holLive=w=>fetch(LIVE+w,{cache:'no-store',signal:AbortSignal.timeout(5000)}).then(r=>{if(!r.ok)throw 0;return r.json();});
 let alle=[],verlauf={z:[],p:{}},offen=null,filter='markt',zeige=SEITE;
 
 function reihe(k){const v=verlauf.p[k]||[];const r=[];v.forEach((p,i)=>{if(p!=null)r.push([verlauf.z[i],p]);});return r;}
@@ -282,9 +396,11 @@ function zeigen(){
     const mk='<td class="'+c+'">'+(pr>0?'▲ +'+pr+' %':pr<0?'▼ '+pr+' %':'● normal')+'</td>';
     tr.innerHTML='<td class="name"><button type="button" aria-expanded="false"></button>'+(p.m?'<span class="marke-markt">Markt</span>':'')+'</td><td class="num">'+zahl(p.p)+'</td><td class="num">'+zahl(p.p*64)+'</td>'+mk+'<td><div class="ende">'+(p.m?spark(p.e):'')+'<span class="mehrinfo">'+(p.m?'Verlauf':'Infos')+'</span></div></td>';
     const bt=tr.querySelector('button');bt.textContent=p.n;
+    const rechner=()=>{const d=document.createElement('div');d.className='rechner';d.innerHTML='<label>Menge <input type="number" min="1" max="99999" value="64" inputmode="numeric"></label><span>bringen gerade</span> <b></b>';
+      const f=d.querySelector('input'),b=d.querySelector('b'),re=()=>{b.textContent=zahl((Math.max(0,+f.value)||0)*p.p)+' Runen';};f.addEventListener('input',re);re();return d;};
     const auf=()=>{const nx=tr.nextElementSibling;if(nx&&nx.classList.contains('detail')){nx.remove();tr.classList.remove('auf');bt.setAttribute('aria-expanded','false');offen=null;return;}
       document.querySelectorAll('tr.detail').forEach(d=>{const v=d.previousElementSibling;v.classList.remove('auf');v.querySelector('button').setAttribute('aria-expanded','false');d.remove();});
-      const dt=document.createElement('tr');dt.className='detail';const td=document.createElement('td');td.colSpan=5;td.appendChild(grossChart(p));dt.appendChild(td);tr.after(dt);tr.classList.add('auf');bt.setAttribute('aria-expanded','true');offen=p.e;};
+      const dt=document.createElement('tr');dt.className='detail';const td=document.createElement('td');td.colSpan=5;td.appendChild(rechner());td.appendChild(grossChart(p));dt.appendChild(td);tr.after(dt);tr.classList.add('auf');bt.setAttribute('aria-expanded','true');offen=p.e;};
     bt.addEventListener('click',e=>{e.stopPropagation();auf();});tr.addEventListener('click',auf);
     tb.appendChild(tr);if(offen===p.e)auf();});
   const m=document.getElementById('mehr');m.hidden=l.length<=zeige;m.textContent='Mehr anzeigen ('+(l.length-zeige)+' weitere)';
@@ -296,6 +412,19 @@ Promise.all([
   fetch('verlauf.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)
 ]).then(([d,a,v])=>{
   if(v&&v.z)verlauf=v;
+  setzen(d,a);
+  const h=decodeURIComponent(location.hash.slice(1));if(h){document.getElementById('suche').value=h;}
+  zeigen();
+  // Kommt der Server selbst durch, gelten seine Preise (die gespeicherten können Stunden alt sein)
+  const nachladen=()=>holLive('/preise.json').then(neu=>{
+    if(neu.zeit<=stand)return;
+    const f={};(neu.items||[]).forEach(([e,p,x])=>f[e]=[p,x]);
+    ((a&&a.items)||[]).forEach(i=>{if(f[i.e]){i.p=Math.round(f[i.e][0]*f[i.e][1]*100)/100;i.f=f[i.e][1];}});
+    setzen(neu,a);zeigen();}).catch(()=>{});
+  nachladen();setInterval(()=>{if(!document.hidden)nachladen();},300000);
+});
+let stand=0,naechst=0;
+function setzen(d,a){
   const markt={};(d.preise||[]).forEach(m=>markt[m.k]=m);
   const map={};
   ((a&&a.items)||[]).forEach(i=>{map[i.e]={e:i.e,n:i.n,p:i.p,f:i.f||1};});
@@ -304,10 +433,126 @@ Promise.all([
   if(!alle.length){document.getElementById('leer').hidden=false;return;}
   if(d.zeit)document.getElementById('stand').textContent=zeit(d.zeit);
   if(d.naechste)document.getElementById('naechste').textContent=zeit(d.naechste);
+  document.getElementById('leer').hidden=true;
   document.getElementById('anzahl').textContent=alle.length.toLocaleString('de-DE');
-  const h=decodeURIComponent(location.hash.slice(1));if(h){document.getElementById('suche').value=h;}
-  zeigen();
-});
+  stand=d.zeit||stand;naechst=d.naechste||naechst;
+  tickerZeigen();verkaufZeigen();karteZeigen();
+}
+const $=i=>document.getElementById(i),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ganz=n=>Math.round(n).toLocaleString('de-DE');
+const proz=x=>(x>0?'+':x<0?'−':'±')+Math.abs(x).toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const nameVon=i=>{const it=alle.find(p=>p.e===i);return it?it.n:i.charAt(0).toUpperCase()+i.slice(1);};
+function hoch(el,ziel,form){const von=el._w??ziel;el._w=ziel;if(ruhig||von===ziel){el.textContent=form(ziel);return;}
+  const t0=performance.now();(function f(t){const q=Math.min(1,(t-t0)/900);el.textContent=form(von+(ziel-von)*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f);})(t0);}
+function zuItem(e){filter=(alle.find(p=>p.e===e)||{}).m?'markt':'weitere';$('suche').value=nameVon(e);setzeFilter(filter);$('alle').scrollIntoView({behavior:ruhig?'auto':'smooth'});}
+
+// ---- Laufband ----
+function tickerZeigen(){
+  const l=alle.filter(p=>p.m).sort((a,b)=>Math.abs((b.f||1)-1)-Math.abs((a.f||1)-1)||b.p-a.p).slice(0,24);if(l.length<6)return;
+  const b=$('band');b.innerHTML='';
+  [0,1].forEach(k=>l.forEach(p=>{const q=Math.round(((p.f||1)-1)*100),t=document.createElement('button');t.type='button';if(k){t.tabIndex=-1;t.setAttribute('aria-hidden','true');}
+    const n=document.createElement('b');n.textContent=p.n;t.append(n,zahl(p.p)+' ');
+    const s=document.createElement('span');s.className=q>0?'hoch':q<0?'runter':'gleich';s.textContent=q>0?'▲ '+q+' %':q<0?'▼ '+(-q)+' %':'●';t.append(s);
+    t.addEventListener('click',()=>zuItem(p.e));b.append(t);}));
+  $('ticker').hidden=false;
+}
+
+// ---- Verkäufe, beste Verkäufer, Kennzahlen ----
+let vk=[],vkNeu=0,tagD=null;
+function vor(t){const s=Math.max(0,Date.now()/1000-t);if(s<60)return 'gerade eben';if(s<3600)return 'vor '+Math.floor(s/60)+' Min.';return 'vor '+Math.floor(s/3600)+' Std.';}
+function funken(li){if(ruhig||!li.animate)return;const k=$('verkauft'),a=k.getBoundingClientRect(),b=li.querySelector('.geld').getBoundingClientRect();
+  for(let i=0;i<18;i++){const f=document.createElement('i');f.className='funke';f.style.left=(b.left-a.left+b.width/2)+'px';f.style.top=(b.top-a.top+b.height/2)+'px';k.append(f);
+    const w=Math.random()*6.283,d=50+Math.random()*90;f.animate([{transform:'rotate(45deg) scale(1)',opacity:1},{transform:'translate('+Math.cos(w)*d+'px,'+(Math.sin(w)*d-30)+'px) rotate('+(45+Math.random()*300)+'deg) scale(.2)',opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>f.remove();}}
+function verkaufZeigen(){
+  if(!tagD)return;
+  const ol=$('vkliste'),erst=!ol.children.length;ol.innerHTML='';
+  vk.slice(0,11).forEach(x=>{
+    const li=document.createElement('li'),teil=(k,t)=>{const s=document.createElement('span');s.className=k;s.textContent=t;li.append(s);};
+    teil('wer',x.n||'Versteckt');teil('was',ganz(x.a)+' × '+nameVon(x.i));teil('geld',zahl(x.r)+' Runen');teil('wann',vor(x.t));
+    if(x.r>=500)li.classList.add('gross');
+    ol.append(li);
+    if(!erst&&x.t>vkNeu){li.classList.add('neu');if(x.r>=100)funken(li);}});
+  if(!vk.length)ol.innerHTML='<li style="display:block;color:var(--daemmer)">Noch keine Verkäufe. Der erste landet nach ein paar Sekunden hier.</li>';
+  if(vk.length)vkNeu=Math.max(vkNeu,...vk.map(x=>x.t));
+  const tl=$('topliste'),top=tagD.top||[],mx=Math.max(1,...top.map(x=>x.r));tl.innerHTML='';
+  top.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML='<span class="platz"></span><span class="wer"></span><span class="geld"></span><span class="balken"></span>';
+    li.children[0].textContent=i+1;li.children[1].textContent=x.n;li.children[2].textContent=ganz(x.r);li.children[3].style.width=(x.r/mx*100)+'%';tl.append(li);});
+  if(!top.length)tl.innerHTML='<li style="display:block;color:var(--daemmer)">Der Platz ist noch frei.</li>';
+  const hi=$('hits');hi.innerHTML='';[...(tagD.items||[])].sort((a,b)=>b.a-a.a).slice(0,5).forEach(x=>{const li=document.createElement('li'),b=document.createElement('b');li.append(nameVon(x.i),b);b.textContent=ganz(x.a)+' Stück';hi.append(li);});
+  hoch($('zvk'),tagD.runen,n=>ganz(n));$('zvki').textContent='Runen für '+ganz(tagD.stueck)+' Items';
+  $('paar').hidden=false;$('zahlen').hidden=false;
+}
+
+// ---- Marktkarte (Flächen nach Runen, Farbe nach Preis) ----
+function farbe(f){const x=Math.max(-1,Math.min(1,f<1?(f-1)/.4:(f-1)/.2)),m=[75,61,99],z=x<0?[178,58,46]:[35,130,74],q=Math.abs(x);return 'rgb('+m.map((c,i)=>Math.round(c+(z[i]-c)*q)).join(',')+')';}
+function flaechen(l,x,y,w,h,aus){ // teilt in möglichst quadratische Flächen
+  if(!l.length)return;const ges=l.reduce((a,b)=>a+b.v,0),sk=w*h/ges,kurz=Math.min(w,h);let reihe=[],best=1e9,i=0;
+  for(;i<l.length;i++){const n=[...reihe,l[i]],s=n.reduce((a,b)=>a+b.v*sk,0),d=s/kurz,sch=Math.max(...n.map(b=>{const e=b.v*sk/d;return Math.max(e/d,d/e);}));if(sch>best)break;best=sch;reihe=n;}
+  const s=reihe.reduce((a,b)=>a+b.v*sk,0),d=s/kurz;let o=0;
+  reihe.forEach(b=>{const e=b.v*sk/d;aus.push(w>=h?{b,x,y:y+o,w:d,h:e}:{b,x:x+o,y,w:e,h:d});o+=e;});
+  w>=h?flaechen(l.slice(i),x+d,y,w-d,h,aus):flaechen(l.slice(i),x,y+d,w,h-d,aus);
+}
+function karteZeigen(){
+  if(!tagD||!alle.length)return;const it=(tagD.items||[]).filter(x=>x.r>0).slice(0,24);if(it.length<4){$('marktkarte').hidden=true;return;}
+  $('marktkarte').hidden=false;const k=$('karte'),W=k.clientWidth,H=k.clientHeight,mind=it.reduce((a,b)=>a+b.r,0)*.006,aus=[];
+  flaechen(it.map(x=>({v:Math.max(x.r,mind),x})).sort((a,b)=>b.v-a.v),0,0,W,H,aus);k.innerHTML='';
+  aus.forEach(({b,x,y,w,h})=>{const p=alle.find(q=>q.e===b.x.i),f=p?p.f||1:1,t=document.createElement('button'),n=nameVon(b.x.i),q=Math.round((f-1)*100),pr=(q>0?'▲ ':q<0?'▼ ':'● ')+Math.abs(q)+' %';t.type='button';
+    Object.assign(t.style,{left:x+1+'px',top:y+1+'px',width:Math.max(0,w-2)+'px',height:Math.max(0,h-2)+'px',background:farbe(f)});
+    t.title=n+': '+ganz(b.x.a)+' Stück, '+zahl(b.x.r)+' Runen, Preis '+(q>=0?'+':'−')+Math.abs(q)+' %';t.setAttribute('aria-label',t.title);
+    const wort=Math.max(...n.split(' ').map(q=>q.length)),fs=Math.min(26,(w-10)/(wort*.57),h/2.4);
+    if(fs>=10.5){const e=document.createElement('b');e.textContent=n;e.style.fontSize=fs+'px';t.append(e);
+      if(h>62&&w>56){const s=document.createElement('span');s.textContent=pr;t.append(s);}if(h>104&&w>110){const s=document.createElement('span');s.textContent=ganz(b.x.r)+' Runen';t.append(s);}}
+    t.addEventListener('click',()=>zuItem(b.x.i));k.append(t);});
+}
+
+// ---- Kurven ----
+let wi=null,zeitraum=604800;
+function stufen(lo,hi){const d=(hi-lo)||1,r=Math.pow(10,Math.floor(Math.log10(d/3))),s=[1,2,2.5,5,10].map(x=>x*r).find(x=>d/x<=4)||r*10,o=[];for(let v=Math.ceil(lo/s-1e-9)*s;v<=hi+1e-9;v+=s)o.push(v);return o;}
+function kurve(el,d,o){
+  el.innerHTML='';if(d.length<2){el.innerHTML='<div class="warten"></div>';el.firstChild.textContent=o.leer;return;}
+  const W=el.clientWidth,H=el.clientHeight,ps=d.map(x=>x[1]);let lo=Math.min(...ps),hi=Math.max(...ps);if(o.linie!=null){lo=Math.min(lo,o.linie);hi=Math.max(hi,o.linie);}if(o.flaeche)lo=0;
+  const pad=((hi-lo)||hi*.05||1)*.14;lo=o.flaeche?0:Math.max(0,lo-pad);hi+=pad;const st=stufen(lo,hi),L=Math.max(...st.map(v=>o.form(v).length))*7.6+12,R=10,T=8,B=26,t0=d[0][0],t1=d[d.length-1][0];
+  const x=t=>L+(t-t0)/((t1-t0)||1)*(W-L-R),y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),lang=t1-t0>100000;
+  const zf=t=>new Date(t*1000).toLocaleString('de-DE',Object.assign({timeZone:'Europe/Berlin'},lang?{day:'2-digit',month:'2-digit'}:{hour:'2-digit',minute:'2-digit'}));
+  let g='';st.forEach(v=>{const q=y(v).toFixed(1);g+='<line class="gitter" x1="'+L+'" x2="'+(W-R)+'" y1="'+q+'" y2="'+q+'"/><text class="achse" x="'+(L-8)+'" y="'+(+q+4)+'" text-anchor="end">'+o.form(v)+'</text>';});
+  const n=W<420?3:5,ges={};for(let i=0;i<n;i++){const t=t0+(t1-t0)*i/(n-1),l=zf(t);if(ges[l])continue;ges[l]=1;g+='<text class="achse" x="'+x(t).toFixed(1)+'" y="'+(H-6)+'" text-anchor="'+(i?i===n-1?'end':'middle':'start')+'">'+l+'</text>';}
+  if(o.linie!=null)g+='<line class="normal" x1="'+L+'" x2="'+(W-R)+'" y1="'+y(o.linie)+'" y2="'+y(o.linie)+'"/>';
+  const pf=d.map((q,i)=>{const X=x(q[0]).toFixed(1),Y=y(q[1]).toFixed(1);return i?(o.stufe?'H'+X+'V'+Y:'L'+X+' '+Y):'M'+X+' '+Y;}).join(''),e=d[d.length-1];
+  if(o.flaeche)g+='<defs><linearGradient id="vf" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F5B83D" stop-opacity=".34"/><stop offset="1" stop-color="#F5B83D" stop-opacity="0"/></linearGradient></defs><path d="'+pf+'V'+(H-B)+'H'+L+'Z" fill="url(#vf)"/>';
+  g+='<path class="strich" d="'+pf+'" fill="none" stroke="#F5B83D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+x(e[0])+'" cy="'+y(e[1])+'" r="4.5" fill="#F5B83D" stroke="#1F0E38" stroke-width="2"/><line class="kr" y1="'+T+'" y2="'+(H-B)+'" stroke="#B4A6CF" visibility="hidden"/><circle class="pu" r="5" fill="#F7EEDD" stroke="#1F0E38" stroke-width="2" visibility="hidden"/><rect width="'+W+'" height="'+H+'" fill="transparent"/>';
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('role','img');svg.setAttribute('aria-label',o.titel+': von '+o.form(ps[0])+' auf '+o.form(ps[ps.length-1]));svg.innerHTML=g;el.append(svg);
+  const s=svg.querySelector('.strich');if(!ruhig&&!el._da&&s.animate){const l=s.getTotalLength();s.animate([{strokeDasharray:l,strokeDashoffset:l},{strokeDasharray:l,strokeDashoffset:0}],{duration:1400,easing:'ease-out'});}el._da=1;
+  const tip=document.createElement('div');tip.className='tip';tip.hidden=true;el.append(tip);const kr=svg.querySelector('.kr'),pu=svg.querySelector('.pu');
+  svg.addEventListener('pointermove',ev=>{const px=ev.clientX-svg.getBoundingClientRect().left;let b=d[0];d.forEach(q=>{if(Math.abs(x(q[0])-px)<Math.abs(x(b[0])-px))b=q;});const X=x(b[0]),Y=y(b[1]);
+    kr.setAttribute('x1',X);kr.setAttribute('x2',X);pu.setAttribute('cx',X);pu.setAttribute('cy',Y);kr.setAttribute('visibility','visible');pu.setAttribute('visibility','visible');tip.hidden=false;
+    tip.innerHTML=zeit(b[0])+'<br><b>'+o.form(b[1])+'</b> '+o.ein;const hb=tip.offsetWidth/2;tip.style.left=Math.max(hb,Math.min(W-hb,X))+'px';tip.style.top=Y+'px';});
+  svg.addEventListener('pointerleave',()=>{kr.setAttribute('visibility','hidden');pu.setAttribute('visibility','hidden');tip.hidden=true;});
+}
+function wandel(d,s){if(d.length<2)return null;const e=d[d.length-1],ab=s?e[0]-s:0;const a=d.reduce((v,q)=>q[0]<=ab?q:v,d[0]);return {p:a[1]?(e[1]/a[1]-1)*100:0,ab:a[0],voll:!s||a[0]<=ab};}
+function wirtschaftZeigen(){
+  if(!wi)return;$('inflation').hidden=false;const jetzt=Date.now()/1000,sch=d=>zeitraum?d.filter(q=>q[0]>=jetzt-zeitraum):d,g=sch(wi.geld),x=sch(wi.index);
+  const seit=w=>w?(zeitraum&&w.ab-(jetzt-zeitraum)<zeitraum*.08?(zeitraum===86400?'in 24 Stunden':'in 7 Tagen'):'seit '+zeit(w.ab)):'';
+  const start=wi.geld.length?zeit(wi.geld[0][0]):'';
+  kurve($('ggeld'),g,{form:ganz,ein:'Runen',titel:'Runen im Umlauf',flaeche:true,leer:'Die Messung läuft seit '+start+'. Alle 10 Minuten kommt ein Punkt dazu.'});
+  kurve($('gindex'),x,{form:n=>n.toLocaleString('de-DE',{maximumFractionDigits:1}),ein:'Punkte',titel:'Preisindex',linie:100,stufe:true,leer:'Hier wächst die Kurve mit jeder Preisänderung.'});
+  const gl=wi.geld[wi.geld.length-1],il=wi.index[wi.index.length-1],a=wandel(g,0),b=wandel(x,0),dz=(el,w)=>{el.textContent=w?proz(w.p)+' '+seit(w):'';};
+  if(gl){$('gwert').textContent=ganz(gl[1]);dz($('gdiff'),a);hoch($('zgeld'),gl[1],ganz);$('zgeldi').textContent='auf '+ganz(gl[2])+' Konten';}
+  if(il){$('iwert').textContent=il[1].toLocaleString('de-DE',{maximumFractionDigits:1});dz($('idiff'),b);const t=wandel(wi.index,86400);
+    if(t){const z=$('zinf');z.textContent=proz(t.p);$('zinfi').textContent='Preise '+(t.voll?'in 24 Stunden':'seit '+zeit(t.ab));}}
+}
+document.querySelectorAll('.wahl button').forEach(b=>b.addEventListener('click',()=>{zeitraum=+b.dataset.z;document.querySelectorAll('.wahl button').forEach(q=>q.setAttribute('aria-pressed',q===b));wirtschaftZeigen();}));
+
+// ---- Verbindung zum Server ----
+function verkaufHolen(){
+  if(document.hidden)return;const pk=$('livepunkt');
+  holLive('/live.json').then(j=>{vk=j.verkaeufe||[];tagD=j.tag;pk.classList.remove('weg');pk.textContent='live vom Server';hoch($('zon'),j.online,ganz);verkaufZeigen();karteZeigen();})
+    .catch(()=>{pk.classList.add('weg');pk.textContent='gerade keine Verbindung';});
+}
+function wirtschaftHolen(){if(!document.hidden)holLive('/wirtschaft.json').then(j=>{j.index=j.index.filter(q=>q[0]!==1798510420);wi=j;wirtschaftZeigen();}).catch(()=>{});}
+verkaufHolen();wirtschaftHolen();setInterval(verkaufHolen,10000);setInterval(wirtschaftHolen,300000);
+document.addEventListener('visibilitychange',()=>{verkaufHolen();if(!wi)wirtschaftHolen();});
+setInterval(()=>{let s=3600-Math.floor(Date.now()/1000)%3600;$('zuhr').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);
+let wb=innerWidth;addEventListener('resize',()=>{if(innerWidth===wb)return;wb=innerWidth;clearTimeout(window._rs);window._rs=setTimeout(()=>{karteZeigen();wirtschaftZeigen();},150);});
 document.getElementById('suche').addEventListener('input',()=>{zeige=SEITE;offen=null;zeigen();});
 document.getElementById('sort').addEventListener('change',()=>{zeige=SEITE;zeigen();});
 function setzeFilter(f){filter=f;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f?'true':'false'));zeige=SEITE;offen=null;zeigen();}
