@@ -177,7 +177,7 @@ tr.zeile:hover .mehrinfo,tr.auf .mehrinfo{background:var(--arkan)}
 <main class="zeile">
 <section class="pkopf">
 <h1 class="gotisch">Marktpreise</h1>
-<p>Was zahlt der Server für deine Items? Hier steht jeder Gegenstand, den du mit <b>/sell</b> oder beim Händler verkaufen kannst – direkt vom ZydiaSMP-Server, zweimal am Tag aktualisiert. Die <b>Marktgüter</b> ändern ihren Preis alle 12 Stunden: Was viel verkauft wurde, wird billiger, was selten verkauft wird, steigt bis zu 20 % über den Normalpreis. Auch alle anderen Items werden billiger, wenn sie massenhaft verkauft werden – einen Verlauf zeigen wir aber nur für die Marktgüter.</p>
+<p>Was zahlt der Server für deine Items? Hier steht jeder Gegenstand, den du mit <b>/sell</b> oder beim Händler verkaufen kannst – direkt vom ZydiaSMP-Server, jede Stunde aktualisiert. Die <b>Marktgüter</b> ändern ihren Preis jede Stunde: Was viel verkauft wurde, wird billiger, was selten verkauft wird, steigt bis zu 20 % über den Normalpreis. Auch alle anderen Items werden billiger, wenn sie massenhaft verkauft werden – einen Verlauf zeigen wir aber nur für die Marktgüter.</p>
 <div class="stand"><span>Stand: <b id="stand">–</b></span><span>Nächste Änderung: <b id="naechste">–</b></span><span><b id="anzahl">–</b> Items</span></div>
 </section>
 <div class="werkzeug">
@@ -222,11 +222,11 @@ function grossChart(p){
   const im='<p class="info">Im Spiel heißt es <code>'+p.e+'</code> – z. B. für <code>/orders neu '+p.e.replace(/ /g,'_')+'</code>.</p>';
   if(!p.m){box.innerHTML='<p class="info">Auch dieser Preis reagiert auf Verkäufe: Wird das Item massenhaft verkauft, sinkt er, danach erholt er sich wieder. Einen Verlauf speichern wir nur für die Marktgüter.</p>'+im;return box;}
   const r=reihe(p.e),normal=p.p/(p.f||1);
-  if(r.length<2){box.innerHTML='<p class="info">Marktgut: Der Preis ändert sich alle 12 Stunden. Der Verlauf startet gerade, nach ein paar Preiswechseln siehst du hier die Kurve.</p>'+im;return box;}
+  if(r.length<2){box.innerHTML='<p class="info">Marktgut: Der Preis ändert sich jede Stunde. Der Verlauf startet gerade, nach ein paar Tagen siehst du hier die Kurve.</p>'+im;return box;}
   const ps=r.map(x=>x[1]);
   const lo0=Math.min(...ps,normal),hi0=Math.max(...ps,normal),pad=((hi0-lo0)||hi0*0.1||1)*0.15;
   const lo=Math.max(0,lo0-pad),hi=hi0+pad;
-  box.innerHTML='<div class="kennz"><span>Tief: <b>'+zahl(Math.min(...ps))+'</b></span><span>Hoch: <b>'+zahl(Math.max(...ps))+'</b></span><span>Normalpreis: <b>'+zahl(normal)+'</b></span><span>'+r.length+' Preiswechsel</span></div>';
+  box.innerHTML='<div class="kennz"><span>Tief: <b>'+zahl(Math.min(...ps))+'</b></span><span>Hoch: <b>'+zahl(Math.max(...ps))+'</b></span><span>Normalpreis: <b>'+zahl(normal)+'</b></span><span>'+r.length+' Messpunkte (2 pro Tag)</span></div>';
   const W=720,H=220,L=56,R=14,T=12,B=30;
   const x=t=>L+((t-r[0][0])/((r[r.length-1][0]-r[0][0])||1))*(W-L-R);
   const y=v=>T+(1-(v-lo)/((hi-lo)||1))*(H-T-B);
