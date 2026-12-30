@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marktpreise auf ZydiaSMP: was dein Loot gerade wert ist</title>
-<meta name="description" content="Die reichsten Spieler, Live-Verkäufe und aktuelle Ankaufspreise auf dem Minecraft-Server ZydiaSMP. Die Preise ändern sich jede Stunde.">
+<meta name="description" content="Die reichsten Spieler, letzte Verkäufe und aktuelle Ankaufspreise auf dem Minecraft-Server ZydiaSMP. Die Preise ändern sich jede Stunde.">
 <meta property="og:title" content="Marktpreise auf ZydiaSMP">
-<meta property="og:description" content="Die reichsten Spieler, Live-Verkäufe und aktuelle Ankaufspreise auf dem Minecraft-Server ZydiaSMP. Die Preise ändern sich jede Stunde.">
+<meta property="og:description" content="Die reichsten Spieler, letzte Verkäufe und aktuelle Ankaufspreise auf dem Minecraft-Server ZydiaSMP. Die Preise ändern sich jede Stunde.">
 <meta property="og:image" content="https://itszydia.de/zauberer.jpg">
 <meta property="og:url" content="https://itszydia.de/preise">
 <meta name="theme-color" content="#150A24">
@@ -377,9 +377,9 @@ tr.zeile:hover .mehrinfo,tr.auf .mehrinfo{background:var(--arkan)}
 </div>
 <div class="paar" id="paar" hidden>
 <section class="kachel" id="verkauft" aria-labelledby="vktitel">
-<div class="kopfz"><h2 id="vktitel">Zuletzt verkauft</h2><span class="livepunkt" id="livepunkt">live vom Server</span></div>
+<div class="kopfz"><h2 id="vktitel">Zuletzt verkauft</h2><span class="livepunkt" id="livepunkt">eine Stunde später</span></div>
 <ol class="vkl" id="vkliste"></ol>
-<p class="klein">Verkäufe an den Server ab 1 Rune. Du willst hier nicht mit Namen stehen? Schalte im Spiel unter <b>/settings</b> die Rangliste aus.</p>
+<p class="klein">Verkäufe an den Server ab 1 Rune, mit einer Stunde Abstand. So kann dir niemand live abschauen, was du gerade verkaufst. Du willst hier nicht mit Namen stehen? Schalte im Spiel unter <b>/settings</b> die Rangliste aus.</p>
 </section>
 <section class="kachel" aria-labelledby="toptitel">
 <h2 id="toptitel">Beste Verkäufer</h2>
@@ -582,6 +582,8 @@ function tickerZeigen(){
 }
 
 // ---- Verkäufe, beste Verkäufer, Kennzahlen ----
+// Verkäufe erst eine Stunde später zeigen, damit niemand live abschaut, was sich gerade lohnt (Deniz, 30.12.2026)
+const WARTE=3600;
 let vk=[],vkNeu=0,tagD=null;
 function vor(t){const s=Math.max(0,Date.now()/1000-t);if(s<60)return 'gerade eben';if(s<3600)return 'vor '+Math.floor(s/60)+' Min.';return 'vor '+Math.floor(s/3600)+' Std.';}
 function funken(li){if(ruhig||!li.animate)return;const k=$('verkauft'),a=k.getBoundingClientRect(),b=li.querySelector('.geld').getBoundingClientRect();
@@ -596,7 +598,7 @@ function verkaufZeigen(){
     if(x.r>=500)li.classList.add('gross');
     ol.append(li);
     if(!erst&&x.t>vkNeu){li.classList.add('neu');if(x.r>=100)funken(li);}});
-  if(!vk.length)ol.innerHTML='<li style="display:block;color:var(--daemmer)">Noch keine Verkäufe. Der erste landet nach ein paar Sekunden hier.</li>';
+  if(!vk.length)ol.innerHTML='<li style="display:block;color:var(--daemmer)">Gerade nichts zu sehen. Verkäufe erscheinen hier nach einer Stunde.</li>';
   if(vk.length)vkNeu=Math.max(vkNeu,...vk.map(x=>x.t));
   const tl=$('topliste'),top=tagD.top||[],mx=Math.max(1,...top.map(x=>x.r));tl.innerHTML='';
   top.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML='<span class="platz"></span><span class="wer"></span><span class="geld"></span><span class="balken"></span>';
@@ -763,7 +765,7 @@ function melden(n,text){const m=document.createElement('div');m.className='meldu
 function neueVerkaeufe(){return vkNeu?vk.filter(x=>x.t>vkNeu):[];}
 function feiern(l){
   if(!l.length)return;l.forEach(x=>{const k=document.querySelector('.karte button[data-i="'+CSS.escape(x.i)+'"]');if(k)k.classList.add('puls');});
-  const g=l.filter(x=>x.n).sort((a,b)=>b.r-a.r)[0];if(g&&g.r>=300){muenzregen(g.r>=1000?140:70);const b=document.createElement('b');b.textContent=ganz(g.r)+' Runen';melden(g.n,[g.n+' hat gerade ',b,' kassiert: '+ganz(g.a)+' × '+nameVon(g.i)]);}
+  const g=l.filter(x=>x.n).sort((a,b)=>b.r-a.r)[0];if(g&&g.r>=300){muenzregen(g.r>=1000?140:70);const b=document.createElement('b');b.textContent=ganz(g.r)+' Runen';melden(g.n,[g.n+' hat vorhin ',b,' kassiert: '+ganz(g.a)+' × '+nameVon(g.i)]);}
   setTimeout(rangHolen,1500);
 }
 function neuePreise(){
@@ -785,7 +787,7 @@ addEventListener('resize',()=>{if(!$('rangliste').hidden)schilderSetzen();});
 // ---- Verbindung zum Server ----
 function verkaufHolen(){
   if(document.hidden)return;const pk=$('livepunkt');
-  holLive('/live.json').then(j=>{vk=j.verkaeufe||[];tagD=j.tag;pk.classList.remove('weg');pk.textContent='live vom Server';hoch($('zon'),j.online,ganz);const frisch=neueVerkaeufe();verkaufZeigen();karteZeigen();uhrwerkZeigen();faktenZeigen();feiern(frisch);})
+  holLive('/live.json').then(j=>{vk=(j.verkaeufe||[]).filter(x=>x.t<=Date.now()/1000-WARTE);tagD=j.tag;pk.classList.remove('weg');pk.textContent='eine Stunde später';hoch($('zon'),j.online,ganz);const frisch=neueVerkaeufe();verkaufZeigen();karteZeigen();uhrwerkZeigen();faktenZeigen();feiern(frisch);})
     .catch(()=>{pk.classList.add('weg');pk.textContent='gerade keine Verbindung';});
 }
 function wirtschaftHolen(){if(!document.hidden)holLive('/wirtschaft.json').then(j=>{j.index=j.index.filter(q=>q[0]!==1798510420);wi=j;wirtschaftZeigen();}).catch(()=>{});}
